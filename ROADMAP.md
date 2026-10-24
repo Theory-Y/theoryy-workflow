@@ -47,6 +47,10 @@ TODO list + change log, not a knowledge base. Canonical home of the TheoryY work
 
 ## Recent changes (newest first)
 
+- **2026-10-24** — `/theoryy-research` PDFs use the Argus navy/gold theme
+  (`references/pdf-theme.css`) via bundled `scripts/render_pdf.py`: python-markdown + Playwright
+  Chromium in a self-built venv under the user cache dir. Cross-platform, python3 only; unthemed
+  LibreOffice stays as fallback.
 - **2026-10-21** — `/theoryy-research` renders the final briefing to `briefing.pdf` (LibreOffice
   Markdown import, pandoc fallback), after the checker and challenger finish. `briefing.md` stays the source.
 - **2026-10-21** — README header: TheoryY V3.4 lockup (navy/ivory by theme, in `.github/assets/`),

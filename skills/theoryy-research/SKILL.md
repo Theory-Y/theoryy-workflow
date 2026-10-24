@@ -152,12 +152,18 @@ Render the final briefing after the checker and challenger finish, so the PDF ca
 `briefing.md` stays the source; to change the briefing, edit it and render again.
 
 ```bash
-soffice --headless --convert-to pdf --outdir research/<title> research/<title>/briefing.md
+python3 "<this skill's base directory>/scripts/render_pdf.py" research/<title>/briefing.md
 ```
 
-Read the PDF's first page. Raw `#` or `|` characters mean this LibreOffice has no Markdown import;
-use `pandoc research/<title>/briefing.md -o research/<title>/briefing.pdf` instead. With neither
-tool working, deliver the Markdown and tell the user the PDF was skipped and why.
+The script applies the house theme (`references/pdf-theme.css`) through Playwright's Chromium. Its
+first run on a machine takes a few minutes: it builds a private Python environment and downloads
+Chromium. Later runs take seconds. The first `#` heading becomes the title, and an italic line
+directly under it becomes the subtitle.
+
+If the script fails, report its error to the user and render unthemed instead:
+`soffice --headless --convert-to pdf --outdir research/<title> research/<title>/briefing.md`.
+Read the PDF's first page; raw `#` or `|` characters mean this LibreOffice has no Markdown import.
+With no working renderer, deliver the Markdown and tell the user the PDF was skipped and why.
 
 ### 10. Deliver
 - In chat, per `/theoryy-speak`: the one-paragraph picture, the top 2–3 insights, the PDF path (or

@@ -71,7 +71,7 @@ Over time, you get a repo that is cluttered, hard-to-maintain, and difficult to 
 - **Deep enough for analysis.** Market, competitive, technology, or policy questions get a numbers
   table, triangulated figures, and a skeptic pass that argues against the conclusions.
 - Every factual claim cites a credible source; a checker opens the sources behind the key ones.
-- Broad topics end in a PDF briefing (`research/<title>/briefing.pdf`); needs LibreOffice or pandoc.
+- Broad topics end in a themed PDF briefing (`research/<title>/briefing.pdf`). First render downloads Python deps + Chromium (needs network once); falls back to unthemed LibreOffice.
 
 `/brainstorm` → `/plan` → `/council`,\
 or `/initiate` to let Claude decide whether to run each:
