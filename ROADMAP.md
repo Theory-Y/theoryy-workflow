@@ -47,7 +47,7 @@ TODO list + change log, not a knowledge base. Canonical home of the TheoryY work
 
 ## Recent changes (newest first)
 
-- **2026-10-24** — `/theoryy-research` PDFs use the Argus navy/gold theme
+- **2026-10-24** — **v1.7.1: themed research PDFs.** `/theoryy-research` PDFs use the Argus navy/gold theme
   (`references/pdf-theme.css`) via bundled `scripts/render_pdf.py`: python-markdown + Playwright
   Chromium in a self-built venv under the user cache dir. Cross-platform, python3 only; unthemed
   LibreOffice stays as fallback.
