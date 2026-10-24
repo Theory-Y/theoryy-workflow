@@ -71,7 +71,7 @@ For analysis tasks, cap a round at 8 researchers and brief each to the deep budg
 ### 3. Set up files
 Choose a title: 3–6 words, lowercase, hyphenated (`rust-async-runtimes`). It must differ from every
 folder already in `research/`. Create `research/<title>/notes/`. The briefing goes to
-`research/<title>/briefing.md`. Never write into an earlier run's folder; to go deeper on one, pass
+`research/<title>/briefing.md`, and its PDF to `research/<title>/briefing.pdf`. Never write into an earlier run's folder; to go deeper on one, pass
 its briefing path to the writer as background.
 
 Before dispatching, write `research/<title>/plan.md`: the framed topic, the user's familiarity and
@@ -147,9 +147,22 @@ words: counts held, weakened, cut, and the biggest bias found.
 If the challenger weakened or cut an insight, re-read the opening picture and fix it yourself if
 it no longer follows.
 
-### 9. Deliver
-- In chat, per `/theoryy-speak`: the one-paragraph picture, the top 2–3 insights, the briefing
-  path, and 2–3 follow-up directions the user could dig into next.
+### 9. Render the PDF
+Render the final briefing after the checker and challenger finish, so the PDF carries their edits.
+`briefing.md` stays the source; to change the briefing, edit it and render again.
+
+```bash
+soffice --headless --convert-to pdf --outdir research/<title> research/<title>/briefing.md
+```
+
+Read the PDF's first page. Raw `#` or `|` characters mean this LibreOffice has no Markdown import;
+use `pandoc research/<title>/briefing.md -o research/<title>/briefing.pdf` instead. With neither
+tool working, deliver the Markdown and tell the user the PDF was skipped and why.
+
+### 10. Deliver
+- In chat, per `/theoryy-speak`: the one-paragraph picture, the top 2–3 insights, the PDF path (or
+  the Markdown path if the PDF was skipped), and 2–3 follow-up directions the user could dig into
+  next.
 - A follow-up dig is a new run on the narrower topic, with this briefing as background.
 - In a project with `ROADMAP.md`, log the briefing under recent changes when it feeds a decision.
 
