@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lockup-navy.png">
-    <img src=".github/assets/lockup-ivory.png" alt="TheoryY" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-on-dark.svg">
+    <img src=".github/assets/wordmark-on-light.svg" alt="TheoryY" width="360">
   </picture>
 </p>
 
@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/check.yml?branch=main&label=checks&logo=github" alt="Checks"></a>
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/security.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/security.yml?branch=main&label=security&logo=github" alt="Security"></a>
-  <a href="https://github.com/Theory-Y/theoryy-workflow/releases/latest"><img src="https://img.shields.io/github/v/release/Theory-Y/theoryy-workflow?label=release&labelColor=0C1C33&color=D4A537" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Theory-Y/theoryy-workflow?labelColor=0C1C33&color=D4A537" alt="License"></a>
+  <a href="https://github.com/Theory-Y/theoryy-workflow/releases/latest"><img src="https://img.shields.io/github/v/release/Theory-Y/theoryy-workflow?label=release&labelColor=101216&color=E8BC54" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Theory-Y/theoryy-workflow?labelColor=101216&color=E8BC54" alt="License"></a>
 </p>
 
 <p align="center">
