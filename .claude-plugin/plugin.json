@@ -5,8 +5,8 @@
   "description": "Agent-agnostic skills for concise, maintainable work: core workflow and standards (flow, council, commit, philosophy, writing-style) plus on-demand superpowers (research), with an optional Claude Code plugin hook adapter.",
   "author": {
     "name": "TheoryY Corporation",
-    "email": "support@theoryy.dev",
-    "url": "https://theoryy.dev"
+    "email": "support@theoryy.studio",
+    "url": "https://theoryy.studio"
   },
   "repository": "https://github.com/Theory-Y/theoryy-workflow",
   "license": "AGPL-3.0",

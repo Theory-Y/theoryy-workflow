@@ -17,6 +17,7 @@ Take non-trivial work from cold idea to verified delivery: **brainstorm → plan
   - Approved plan → `execute`
 - **Explicit stage overrides stop after their deliverable:** `/flow brainstorm`, `/flow plan`, or `/flow review` ends once that stage finishes. Never turn a planning or review request into execution.
 - **User gates:** stop for user confirmation on (1) chosen direction after `brainstorm`, and (2) go/no-go after `review` before changing files.
+- **Batches:** for several items at once, list each with its detected stage in one table. Move every item to its next gate in one pass: finish low-stakes items, stop the rest at their gate, and ask all gate questions in one reply. Keep one PR per independent change.
 
 ## Stages
 
@@ -30,7 +31,7 @@ Take non-trivial work from cold idea to verified delivery: **brainstorm → plan
 - Put the plan in the GitHub Issue, PR description, or chat — do not create tracking files the repo does not use.
 
 ### 3. Review
-- Skip only for genuinely low-stakes, reversible plans. Otherwise invoke `/council` (or `/council heavy` for irreversible or high-blast-radius changes).
+- Skip only for low-stakes plans: docs, read-only checks, or edits a single revert undoes. Otherwise invoke `/council` (or `/council heavy` for irreversible or high-blast-radius changes).
 - Reconcile findings, amend the plan, and get explicit user go/no-go before executing.
 
 ### 4. Execute

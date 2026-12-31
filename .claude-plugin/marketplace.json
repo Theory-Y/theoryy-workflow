@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "owner": {
     "name": "TheoryY Corporation",
-    "email": "support@theoryy.dev",
-    "url": "https://theoryy.dev"
+    "email": "support@theoryy.studio",
+    "url": "https://theoryy.studio"
   },
   "metadata": {
     "description": "TheoryY marketplace — workflow bundle plugin for Claude Code."
