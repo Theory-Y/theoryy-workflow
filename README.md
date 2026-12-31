@@ -7,7 +7,7 @@
 
 <h1 align="center">TheoryY Workflow</h1>
 
-<p align="center"><b>Agent-agnostic skills for clear writing, maintainable engineering, and cross-provider review — built primarily for T3 Code, with a thin Claude Code plugin adapter.</b></p>
+<p align="center"><b>Skills that keep AI coding agents writing plainly, building simply, and checking their plans before they act.</b></p>
 
 <p align="center">
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/check.yml?branch=main&label=checks&logo=github" alt="Checks"></a>
@@ -17,83 +17,116 @@
 </p>
 
 <p align="center">
-  <a href="#two-lane-design">Skills</a> •
-  <a href="#setup">Setup</a> •
-  <a href="#migrating-from-v1x">v1 → v2 Migration</a> •
-  <a href="https://github.com/Theory-Y/theoryy-workflow/releases">Releases</a> •
+  <a href="#install-in-one-or-two-commands">Install</a> •
+  <a href="#two-kinds-of-skills-workflow-core-and-on-demand-extras">Skills</a> •
+  <a href="#update-with-one-command">Update</a> •
+  <a href="#upgrading-from-v1">Upgrading from v1</a> •
   <a href="https://github.com/Theory-Y/theoryy-workflow/issues">Issues</a>
 </p>
 
-> [!NOTE]
-> Looking for the legacy Claude-only bundle (`10` skills, `9` custom agents, `ROADMAP.md` workflow)? See the archived [v1.7.1 release](https://github.com/Theory-Y/theoryy-workflow/releases/tag/v1.7.1).
+AI agents write code fast, but on their own they tend to over-build, bury the answer in long replies, and approve their own plans. TheoryY Workflow gives them a small set of rules and skills that prevent this. It works in T3 Code, Claude Code, Codex, and Antigravity, and is inspired by [Caveman](https://github.com/JuliusBrussee/caveman) and [Superpowers](https://github.com/obra/superpowers) with fewer moving parts.
 
-AI agents ship code fast, but left unchecked they over-engineer structures, bury the takeaway in verbose prose, and rubber-stamp their own plans. TheoryY Workflow packages the minimum set of portable skills needed to prevent that — inspired by [Caveman](https://github.com/JuliusBrussee/caveman) and [Superpowers](https://github.com/obra/superpowers), without the bloat.
+## Install in one or two commands
 
-## Two-lane design
+### Claude Code
 
-The repo is split into two clear lanes so domain tools never clutter day-to-day work:
+```sh
+claude plugin marketplace add Theory-Y/theoryy-workflow
+claude plugin install theoryy-workflow@theoryy
+```
 
-### 1. Core workflow and standards
+The core rules load at the start of every session (requires `python3`). Call a skill with `/flow`, or `/theoryy-workflow:flow` if another skill has the same name.
 
-Used across normal development and writing:
+### Codex
 
-- **`/writing-style`** — Straightforward, takeaway-first writing for chat replies, docs, code comments, and business deliverables. Plain literal language (no idioms or filler), balanced user impact and mechanics, consistent metrics, and uniform formatting.
-- **`/philosophy`** — Design judgment applied before building or refactoring: readable over clever, right-sized structure, short dependency chains, zero speculative machinery, delete first, fix root causes, measure before optimizing, finish before expanding.
-- **`/commit`** — Splits unrelated working-tree changes into separate commits with one-line, effect-first commit messages.
-- **`/flow`** — Adaptive lifecycle for non-trivial work (`brainstorm → plan → review → execute`). Auto-detects stage or runs one stage via `/flow [brainstorm|plan|review]`, checks GitHub Issues/Projects during planning, keeps plans in issues/PRs/chat, and carries lean delegation rules.
-- **`/council`** — Adversarial plan review across feasibility/risk, scope, simplicity, and alternatives. Dispatches 1 cross-provider frontier reviewer at `high` effort by default, or 2 different providers in parallel via `/council heavy`, with an explicit fallback ladder when cross-provider delegation is unavailable.
+```sh
+codex plugin marketplace add Theory-Y/theoryy-workflow
+codex plugin add theoryy-workflow@theoryy
+```
 
-### 2. On-demand superpowers
+Codex plugins add skills only, so also copy [core/workflow.md](core/workflow.md) into your project's `AGENTS.md` to load the core rules. Call a skill with `$flow`.
 
-Standalone domain skills kept completely out of [core/workflow.md](core/workflow.md) until invoked:
+### Antigravity CLI
 
-- **`/research`** — Multi-angle topic briefings and analysis (market, competitive, technology, policy) with credible-source verification, a skeptic challenger pass, and themed PDF output (`research/<title>/briefing.pdf`). Falls back sequentially if subagents are unavailable.
+```sh
+agy plugin install https://github.com/Theory-Y/theoryy-workflow
+```
 
-Future business and communication skills (emails, slides, memos) slot into this lane inside the same repo with zero overhead on dev sessions.
+The core rules load at the start of every session (requires `python3`). Call a skill with `/theoryy-workflow:flow`.
 
-## Under the hood
+### T3 Code
 
-- `skills/` holds the 6 skills (standard `SKILL.md` + pure-leaf `references/` layout, zero custom `agents/`).
-- `core/workflow.md` holds the portable standing rules for `AGENTS.md`, `CLAUDE.md`, or hooks.
-- `.claude-plugin/` and `hooks/` form a thin optional adapter for Claude Code; Antigravity converts the same adapter on install.
-- `.codex-plugin/` and `.agents/plugins/` package the skills for Codex.
-- Backlog and work tracking use GitHub Issues and GitHub Projects rather than repo-root tracking files.
+T3 Code runs Claude Code and Codex underneath, so install the plugin for each provider you use, using the commands above.
 
-## Setup
+### Other agents (Cursor, Gemini CLI; untested)
 
-T3 Code is the primary target. Claude Code, Codex, and Antigravity install from this repo in one or two commands.
+1. Copy the folders in `skills/` into the agent's skills folder.
+2. Copy [core/workflow.md](core/workflow.md) into `AGENTS.md` or the agent's rules file.
+3. If a skill name such as `commit` clashes with an existing skill, rename the copied folder (for example `theoryy-commit`) and the `name:` line in its `SKILL.md`.
 
-| Harness | Status | Skills install | Ambient rules | Invocation |
-|---|---|---|---|---|
-| **T3 Code** | Primary | Copy or symlink `skills/*` into the project's `.claude/skills/` (Claude provider) and `.agents/skills/` (Codex provider) | Copy `core/workflow.md` into `AGENTS.md` (both providers read it natively) | `/skill` (cross-provider `/council` via `delegate_task`) |
-| **Claude Code** | Plugin adapter | `claude plugin marketplace add Theory-Y/theoryy-workflow` then `claude plugin install theoryy-workflow@theoryy` | Automatic via `hooks/` (requires `python3`) | `/<skill>`, or `/theoryy-workflow:<skill>` if a name collides (update via `claude plugin update theoryy-workflow@theoryy`) |
-| **Codex** | Plugin | `codex plugin marketplace add Theory-Y/theoryy-workflow` then `codex plugin add theoryy-workflow@theoryy` | Copy `core/workflow.md` into `AGENTS.md` | `$<skill>` (update via `codex plugin marketplace upgrade theoryy`) |
-| **Antigravity CLI** | Plugin (converted from the Claude Code adapter) | `agy plugin install https://github.com/Theory-Y/theoryy-workflow` | Automatic via the `SessionStart` hook (requires `python3`) | `/theoryy-workflow:<skill>` |
-| **Other skill-compatible agents** (Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
+## Two kinds of skills: workflow core and on-demand extras
 
-**Bare-name collision fallback:** if a bare name like `commit` or `research` collides in a flat skills directory, rename the copied skill folder (for example `theoryy-commit`) and update `name:` in its `SKILL.md` frontmatter.
+### Workflow core
 
-## Migrating from v1.x
+These guide every session.
 
-| v1.7.1 | v2.0.0 |
-|---|---|
-| `/initiate`, `/brainstorm`, `/plan`, `/orchestrator` | `/flow` (`/flow brainstorm\|plan\|review`) |
-| `/council` + 4 critic agents | `/council` (1 provider) · `/council heavy` (2 providers) |
-| `/theoryy-speak`, `/theoryy-docstyle` | `/writing-style` (single style, no level flags) |
-| `/theoryy-philosophy` | `/philosophy` |
-| `/theoryy-commit` | `/commit` |
-| `/theoryy-research` | `/research` |
-| `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed (use GitHub Issues/Projects, PRs, and chat) |
+| Skill            | What it does                                                                                                                                             | Use it when                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `/writing-style` | Puts the answer first, uses plain words, keeps one unit per number, and cuts filler.                                                                     | Writing chat replies, docs, code comments, or business documents.                                          |
+| `/philosophy`    | Keeps designs simple: readable code, few moving parts, root-cause fixes, and nothing built "for later".                                                  | Before you design, add, or refactor anything.                                                              |
+| `/commit`        | Splits unrelated changes into separate commits, each with a one-line message that says what changed.                                                     | Committing work.                                                                                           |
+| `/flow`          | Moves work through brainstorm → plan → review → execute, and stops for your approval before it changes files. Plans go in GitHub issues and PRs.         | Any task bigger than a quick edit. Run one stage with `/flow brainstorm`, `/flow plan`, or `/flow review`. |
+| `/council`       | Asks a reviewer from a different AI provider to find problems in a plan: risk, scope, simplicity, and alternatives. `/council heavy` asks two providers. | Before you approve a plan that is hard to undo.                                                            |
+
+### On-demand extras
+
+These stay out of everyday sessions until you call them.
+
+| Skill       | What it does                                                                                                                                  | Use it when                                                    |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `/research` | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
+
+Future business skills, such as emails and slides, will join this group.
+
+## Update with one command
+
+| Agent           | Command                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Claude Code     | `claude plugin update theoryy-workflow@theoryy`                                                 |
+| Codex           | `codex plugin marketplace upgrade theoryy`                                                      |
+| Antigravity CLI | `agy plugin install https://github.com/Theory-Y/theoryy-workflow` (same as the install command) |
+
+## What is in the repo
+
+- `skills/` holds one folder per skill, each with a `SKILL.md`.
+- [core/workflow.md](core/workflow.md) holds the core rules that load at session start.
+- `.claude-plugin/` and `hooks/` package the plugin for Claude Code. Antigravity converts this package when it installs it.
+- `.codex-plugin/` and `.agents/plugins/` package the plugin for Codex.
+- Plans and the backlog live in [GitHub Issues](https://github.com/Theory-Y/theoryy-workflow/issues), not in files in the repo.
+
+## Upgrading from v1
+
+Version 1 had 10 Claude-only skills and 9 custom agents. It is archived in the [v1.7.1 release](https://github.com/Theory-Y/theoryy-workflow/releases/tag/v1.7.1).
+
+| v1.7.1                                                   | v2                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------- |
+| `/initiate`, `/brainstorm`, `/plan`, `/orchestrator`     | `/flow` (`/flow brainstorm\|plan\|review`)               |
+| `/council` + 4 critic agents                             | `/council` (1 provider) · `/council heavy` (2 providers) |
+| `/theoryy-speak`, `/theoryy-docstyle`                    | `/writing-style`                                         |
+| `/theoryy-philosophy`                                    | `/philosophy`                                            |
+| `/theoryy-commit`                                        | `/commit`                                                |
+| `/theoryy-research`                                      | `/research`                                              |
+| `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed. Use GitHub Issues, PRs, and chat.               |
 
 ## Team
 
-- **Lead author — [aier9500](https://github.com/aier9500).** Ex-business-finance; economics major with a business minor at NYU. Codes as a passion, with a Linux and IT background.
+- **Lead author — [aier9500](https://github.com/aier9500).** Previouslys finance, now economics major with minors in Business and Mathematics @ NYU. Linux and IT as hobbies since 2022.
 - **Assistant dev — [lunear01](https://github.com/lunear01).** CS + Math at the University of Toronto.
 - **Special thanks** to the non-engineering teammates whose feedback shaped `/writing-style`.
 
 ## Maintaining
 
-- `bash scripts/check.sh` — static and hook checks: manifests, hook syntax and output, skill frontmatter, dangling paths, retired command refs, pure-leaf references, and README counts. Requires `jq` and `python3`.
-- CI runs `check.sh` on every push and PR; the `security` workflow scans full history with gitleaks and lints shell scripts with `shellcheck`.
+- Run `bash scripts/check.sh` before you push. It checks the manifests, hooks, skill files, repo paths, and that the README lists every skill, and needs `jq` and `python3`.
+- CI runs the same check on every push and PR. The `security` workflow scans the full git history with gitleaks and lints shell scripts with `shellcheck`.
 
 Licensed under [AGPL-3.0](LICENSE).
