@@ -56,9 +56,11 @@ for ref in skills/*/references/*.md; do
   fi
 done
 
-# 7. README skill count matches payload.
-n_skills=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
-grep -q "holds the $n_skills skills" README.md || fail "README.md: skill count != $n_skills"
+# 7. README lists every skill.
+for f in skills/*/SKILL.md; do
+  n="$(basename "$(dirname "$f")")"
+  grep -q "\`/$n\`" README.md || fail "README.md: skill /$n not listed"
+done
 
 # 8. Bootstrap hook: startup injects core/workflow.md (Claude Code and Antigravity formats); resume stays silent.
 out="$(echo '{"source":"startup"}' | CLAUDE_PLUGIN_ROOT="$PWD" bash hooks/session-bootstrap.sh)"

@@ -7,7 +7,7 @@
 
 <h1 align="center">TheoryY Workflow</h1>
 
-<p align="center"><b>Six skills that keep AI coding agents writing plainly, building simply, and checking their plans before they act.</b></p>
+<p align="center"><b>Skills that keep AI coding agents writing plainly, building simply, and checking their plans before they act.</b></p>
 
 <p align="center">
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/check.yml?branch=main&label=checks&logo=github" alt="Checks"></a>
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#install-in-one-or-two-commands">Install</a> •
-  <a href="#six-skills-five-for-every-day-one-on-demand">Skills</a> •
+  <a href="#two-kinds-of-skills-workflow-core-and-on-demand-extras">Skills</a> •
   <a href="#update-with-one-command">Update</a> •
   <a href="#upgrading-from-v1">Upgrading from v1</a> •
   <a href="https://github.com/Theory-Y/theoryy-workflow/issues">Issues</a>
@@ -64,39 +64,41 @@ T3 Code runs Claude Code and Codex underneath, so install the plugin for each pr
 2. Copy [core/workflow.md](core/workflow.md) into `AGENTS.md` or the agent's rules file.
 3. If a skill name such as `commit` clashes with an existing skill, rename the copied folder (for example `theoryy-commit`) and the `name:` line in its `SKILL.md`.
 
-## Six skills: five for every day, one on demand
+## Two kinds of skills: workflow core and on-demand extras
 
-### Everyday standards
+### Workflow core
 
-| Skill | What it does | Use it when |
-|---|---|---|
-| `/writing-style` | Puts the answer first, uses plain words, keeps one unit per number, and cuts filler. | Writing chat replies, docs, code comments, or business documents. |
-| `/philosophy` | Keeps designs simple: readable code, few moving parts, root-cause fixes, and nothing built "for later". | Before you design, add, or refactor anything. |
-| `/commit` | Splits unrelated changes into separate commits, each with a one-line message that says what changed. | Committing work. |
-| `/flow` | Moves work through brainstorm → plan → review → execute, and stops for your approval before it changes files. Plans go in GitHub issues and PRs. | Any task bigger than a quick edit. Run one stage with `/flow brainstorm`, `/flow plan`, or `/flow review`. |
-| `/council` | Asks a reviewer from a different AI provider to find problems in a plan: risk, scope, simplicity, and alternatives. `/council heavy` asks two providers. | Before you approve a plan that is hard to undo. |
+These guide every session.
 
-### On-demand superpowers
+| Skill            | What it does                                                                                                                                             | Use it when                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `/writing-style` | Puts the answer first, uses plain words, keeps one unit per number, and cuts filler.                                                                     | Writing chat replies, docs, code comments, or business documents.                                          |
+| `/philosophy`    | Keeps designs simple: readable code, few moving parts, root-cause fixes, and nothing built "for later".                                                  | Before you design, add, or refactor anything.                                                              |
+| `/commit`        | Splits unrelated changes into separate commits, each with a one-line message that says what changed.                                                     | Committing work.                                                                                           |
+| `/flow`          | Moves work through brainstorm → plan → review → execute, and stops for your approval before it changes files. Plans go in GitHub issues and PRs.         | Any task bigger than a quick edit. Run one stage with `/flow brainstorm`, `/flow plan`, or `/flow review`. |
+| `/council`       | Asks a reviewer from a different AI provider to find problems in a plan: risk, scope, simplicity, and alternatives. `/council heavy` asks two providers. | Before you approve a plan that is hard to undo.                                                            |
+
+### On-demand extras
 
 These stay out of everyday sessions until you call them.
 
-| Skill | What it does | Use it when |
-|---|---|---|
+| Skill       | What it does                                                                                                                                  | Use it when                                                    |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `/research` | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
 
 Future business skills, such as emails and slides, will join this group.
 
 ## Update with one command
 
-| Agent | Command |
-|---|---|
-| Claude Code | `claude plugin update theoryy-workflow@theoryy` |
-| Codex | `codex plugin marketplace upgrade theoryy` |
-| Antigravity CLI | Run the install command again. |
+| Agent           | Command                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Claude Code     | `claude plugin update theoryy-workflow@theoryy`                                                 |
+| Codex           | `codex plugin marketplace upgrade theoryy`                                                      |
+| Antigravity CLI | `agy plugin install https://github.com/Theory-Y/theoryy-workflow` (same as the install command) |
 
 ## What is in the repo
 
-- `skills/` holds the 6 skills, one folder each with a `SKILL.md`.
+- `skills/` holds one folder per skill, each with a `SKILL.md`.
 - [core/workflow.md](core/workflow.md) holds the core rules that load at session start.
 - `.claude-plugin/` and `hooks/` package the plugin for Claude Code. Antigravity converts this package when it installs it.
 - `.codex-plugin/` and `.agents/plugins/` package the plugin for Codex.
@@ -106,25 +108,25 @@ Future business skills, such as emails and slides, will join this group.
 
 Version 1 had 10 Claude-only skills and 9 custom agents. It is archived in the [v1.7.1 release](https://github.com/Theory-Y/theoryy-workflow/releases/tag/v1.7.1).
 
-| v1.7.1 | v2 |
-|---|---|
-| `/initiate`, `/brainstorm`, `/plan`, `/orchestrator` | `/flow` (`/flow brainstorm\|plan\|review`) |
-| `/council` + 4 critic agents | `/council` (1 provider) · `/council heavy` (2 providers) |
-| `/theoryy-speak`, `/theoryy-docstyle` | `/writing-style` |
-| `/theoryy-philosophy` | `/philosophy` |
-| `/theoryy-commit` | `/commit` |
-| `/theoryy-research` | `/research` |
-| `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed. Use GitHub Issues, PRs, and chat. |
+| v1.7.1                                                   | v2                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------- |
+| `/initiate`, `/brainstorm`, `/plan`, `/orchestrator`     | `/flow` (`/flow brainstorm\|plan\|review`)               |
+| `/council` + 4 critic agents                             | `/council` (1 provider) · `/council heavy` (2 providers) |
+| `/theoryy-speak`, `/theoryy-docstyle`                    | `/writing-style`                                         |
+| `/theoryy-philosophy`                                    | `/philosophy`                                            |
+| `/theoryy-commit`                                        | `/commit`                                                |
+| `/theoryy-research`                                      | `/research`                                              |
+| `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed. Use GitHub Issues, PRs, and chat.               |
 
 ## Team
 
-- **Lead author — [aier9500](https://github.com/aier9500).** Ex-business-finance; economics major with a business minor at NYU. Codes as a passion, with a Linux and IT background.
+- **Lead author — [aier9500](https://github.com/aier9500).** Previouslys finance, now economics major with minors in Business and Mathematics @ NYU. Linux and IT as hobbies since 2022.
 - **Assistant dev — [lunear01](https://github.com/lunear01).** CS + Math at the University of Toronto.
 - **Special thanks** to the non-engineering teammates whose feedback shaped `/writing-style`.
 
 ## Maintaining
 
-- Run `bash scripts/check.sh` before you push. It checks the manifests, hooks, skill files, repo paths, and README counts, and needs `jq` and `python3`.
+- Run `bash scripts/check.sh` before you push. It checks the manifests, hooks, skill files, repo paths, and that the README lists every skill, and needs `jq` and `python3`.
 - CI runs the same check on every push and PR. The `security` workflow scans the full git history with gitleaks and lints shell scripts with `shellcheck`.
 
 Licensed under [AGPL-3.0](LICENSE).
