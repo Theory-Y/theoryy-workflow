@@ -55,18 +55,21 @@ Future business and communication skills (emails, slides, memos) slot into this 
 
 - `skills/` holds the 6 skills (standard `SKILL.md` + pure-leaf `references/` layout, zero custom `agents/`).
 - `core/workflow.md` holds the portable standing rules for `AGENTS.md`, `CLAUDE.md`, or hooks.
-- `.claude-plugin/` and `hooks/` form a thin optional adapter for Claude Code users.
+- `.claude-plugin/` and `hooks/` form a thin optional adapter for Claude Code; Antigravity converts the same adapter on install.
+- `.codex-plugin/` and `.agents/plugins/` package the skills for Codex.
 - Backlog and work tracking use GitHub Issues and GitHub Projects rather than repo-root tracking files.
 
 ## Setup
 
-T3 Code is the primary target. CLI-specific adapters for other harnesses are not currently planned, though open to request.
+T3 Code is the primary target. Claude Code, Codex, and Antigravity install from this repo in one or two commands.
 
 | Harness | Status | Skills install | Ambient rules | Invocation |
 |---|---|---|---|---|
 | **T3 Code** | Primary | Copy or symlink `skills/*` into the project's `.claude/skills/` (Claude provider) and `.agents/skills/` (Codex provider) | Copy `core/workflow.md` into `AGENTS.md` (both providers read it natively) | `/skill` (cross-provider `/council` via `delegate_task`) |
 | **Claude Code** | Plugin adapter | `claude plugin marketplace add Theory-Y/theoryy-workflow` then `claude plugin install theoryy-workflow@theoryy` | Automatic via `hooks/` (requires `python3`) | `/<skill>`, or `/theoryy-workflow:<skill>` if a name collides (update via `claude plugin update theoryy-workflow@theoryy`) |
-| **Other skill-compatible agents** (Antigravity, Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
+| **Codex** | Plugin | `codex plugin marketplace add Theory-Y/theoryy-workflow` then `codex plugin add theoryy-workflow@theoryy` | Copy `core/workflow.md` into `AGENTS.md` | `$<skill>` (update via `codex plugin marketplace upgrade theoryy`) |
+| **Antigravity CLI** | Plugin (converted from the Claude Code adapter) | `agy plugin install https://github.com/Theory-Y/theoryy-workflow` | Automatic via the `SessionStart` hook (requires `python3`) | `/theoryy-workflow:<skill>` |
+| **Other skill-compatible agents** (Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
 
 **Bare-name collision fallback:** if a bare name like `commit` or `research` collides in a flat skills directory, rename the copied skill folder (for example `theoryy-commit`) and update `name:` in its `SKILL.md` frontmatter.
 

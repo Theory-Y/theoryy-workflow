@@ -7,10 +7,13 @@ cd "$(dirname "$0")/.." || exit 1
 fails=0
 fail() { echo "FAIL: $*"; fails=$((fails + 1)); }
 
-# 1. Manifests and hook config parse.
-for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json; do
+# 1. Manifests and hook config parse; Claude and Codex plugin versions match.
+for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json \
+         .agents/plugins/marketplace.json hooks/hooks.json; do
   jq empty "$j" 2>/dev/null || fail "$j: invalid JSON"
 done
+[ "$(jq -r .version .claude-plugin/plugin.json)" = "$(jq -r .version .codex-plugin/plugin.json)" ] \
+  || fail "plugin versions differ between .claude-plugin and .codex-plugin"
 
 # 2. Hook commands point at existing scripts; every script parses.
 for s in $(jq -r '.. | .command? // empty' hooks/hooks.json | grep -oE 'hooks/[A-Za-z0-9_.-]+\.sh'); do
@@ -57,12 +60,15 @@ done
 n_skills=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 grep -q "holds the $n_skills skills" README.md || fail "README.md: skill count != $n_skills"
 
-# 8. Bootstrap hook: startup injects core/workflow.md; resume stays silent.
+# 8. Bootstrap hook: startup injects core/workflow.md (Claude Code and Antigravity formats); resume stays silent.
 out="$(echo '{"source":"startup"}' | CLAUDE_PLUGIN_ROOT="$PWD" bash hooks/session-bootstrap.sh)"
 jq -e '.hookSpecificOutput.additionalContext | contains("# TheoryY Workflow")' <<<"$out" >/dev/null 2>&1 \
   || fail "session-bootstrap.sh: startup did not inject core/workflow.md"
 out="$(echo '{"source":"resume"}' | CLAUDE_PLUGIN_ROOT="$PWD" bash hooks/session-bootstrap.sh)"
 [ -z "$out" ] || fail "session-bootstrap.sh: resume produced output"
+out="$(echo '{}' | PLUGIN_ROOT="$PWD" bash hooks/session-bootstrap.sh)"
+jq -e '.injectSteps[0].systemMessage.systemMessage | contains("# TheoryY Workflow")' <<<"$out" >/dev/null 2>&1 \
+  || fail "session-bootstrap.sh: Antigravity run did not inject core/workflow.md"
 
 # 9. Subagent philosophy hook: injects ## Rules section as JSON.
 out="$(echo '{"agent_type":"Explore"}' | CLAUDE_PLUGIN_ROOT="$PWD" bash hooks/subagent-philosophy.sh)"
