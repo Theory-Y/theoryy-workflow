@@ -1,7 +1,7 @@
 {
   "name": "theoryy-workflow",
   "displayName": "TheoryY Workflow",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Agent-agnostic skills for concise, maintainable work: core workflow and standards (flow, council, commit, philosophy, writing-style) plus on-demand superpowers (research), with an optional Claude Code plugin hook adapter.",
   "author": {
     "name": "TheoryY Corporation",
