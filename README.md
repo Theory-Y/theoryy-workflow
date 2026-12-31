@@ -64,9 +64,9 @@ T3 Code is the primary target. CLI-specific adapters for other harnesses are not
 
 | Harness | Status | Skills install | Ambient rules | Invocation |
 |---|---|---|---|---|
-| **T3 Code** | Primary | Point your skills directory at `skills/` (copy or symlink) | Include `core/workflow.md` in `AGENTS.md` / global instructions | `/skill` (cross-provider `/council` via `delegate_task`) |
-| **Claude Code** | Plugin adapter | `claude plugin marketplace add Theory-Y/theoryy-workflow` then `claude plugin install theoryy-workflow@theoryy` | Automatic via `hooks/` (requires `python3`) | `/theoryy-workflow:<skill>` (update via `claude plugin update theoryy-workflow@theoryy`) |
-| **Other skill-compatible agents** (Codex, Antigravity, Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
+| **T3 Code** | Primary | Copy or symlink `skills/*` into the project's `.claude/skills/` (Claude provider) and `.agents/skills/` (Codex provider) | Copy `core/workflow.md` into `AGENTS.md` (both providers read it natively) | `/skill` (cross-provider `/council` via `delegate_task`) |
+| **Claude Code** | Plugin adapter | `claude plugin marketplace add Theory-Y/theoryy-workflow` then `claude plugin install theoryy-workflow@theoryy` | Automatic via `hooks/` (requires `python3`) | `/<skill>`, or `/theoryy-workflow:<skill>` if a name collides (update via `claude plugin update theoryy-workflow@theoryy`) |
+| **Other skill-compatible agents** (Antigravity, Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
 
 **Bare-name collision fallback:** if a bare name like `commit` or `research` collides in a flat skills directory, rename the copied skill folder (for example `theoryy-commit`) and update `name:` in its `SKILL.md` frontmatter.
 
