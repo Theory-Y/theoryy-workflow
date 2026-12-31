@@ -30,7 +30,7 @@ Take non-trivial work from cold idea to verified delivery: **brainstorm → plan
 - Put the plan in the GitHub Issue, PR description, or chat — do not create tracking files the repo does not use.
 
 ### 3. Review
-- Skip only for genuinely low-stakes, reversible plans. Otherwise invoke `/council` (or `/council heavy` for irreversible or high-blast-radius changes).
+- Skip only for low-stakes plans: docs, read-only checks, or edits a single revert undoes. Otherwise invoke `/council` (or `/council heavy` for irreversible or high-blast-radius changes).
 - Reconcile findings, amend the plan, and get explicit user go/no-go before executing.
 
 ### 4. Execute
