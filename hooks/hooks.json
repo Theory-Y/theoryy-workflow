@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/speak-nudge.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/writing-style-nudge.sh\""
           }
         ]
       }

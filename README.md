@@ -7,121 +7,90 @@
 
 <h1 align="center">TheoryY Workflow</h1>
 
-<p align="center"><b>A Claude Code plugin for concise, maintainable agentic work: house styles, a design philosophy, and multi-agent orchestration.</b></p>
+<p align="center"><b>Agent-agnostic skills for clear writing, maintainable engineering, and cross-provider review — built primarily for T3 Code, with a thin Claude Code plugin adapter.</b></p>
 
 <p align="center">
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/check.yml?branch=main&label=checks&logo=github" alt="Checks"></a>
   <a href="https://github.com/Theory-Y/theoryy-workflow/actions/workflows/security.yml"><img src="https://img.shields.io/github/actions/workflow/status/Theory-Y/theoryy-workflow/security.yml?branch=main&label=security&logo=github" alt="Security"></a>
   <a href="https://github.com/Theory-Y/theoryy-workflow/releases/latest"><img src="https://img.shields.io/github/v/release/Theory-Y/theoryy-workflow?label=release&labelColor=0C1C33&color=D4A537" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Theory-Y/theoryy-workflow?labelColor=0C1C33&color=D4A537" alt="License"></a>
-  <a href="https://docs.claude.com/en/docs/claude-code/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D4A537?labelColor=0C1C33" alt="Claude Code plugin"></a>
 </p>
 
 <p align="center">
-  <a href="#solution">Skills</a> •
-  <a href="#how-the-workflow-runs">How it runs</a> •
-  <a href="#install">Install</a> •
+  <a href="#two-lane-design">Skills</a> •
+  <a href="#setup">Setup</a> •
+  <a href="#migrating-from-v1x">v1 → v2 Migration</a> •
   <a href="https://github.com/Theory-Y/theoryy-workflow/releases">Releases</a> •
-  <a href="ROADMAP.md">Roadmap</a>
+  <a href="https://github.com/Theory-Y/theoryy-workflow/issues">Issues</a>
 </p>
 
-> [!WARNING]
-> Rapid release cycle — skills change faster than this README. Where they disagree, trust the
-> skills (`skills/*/SKILL.md`) and `ROADMAP.md`.
+> [!NOTE]
+> Looking for the legacy Claude-only bundle (`10` skills, `9` custom agents, `ROADMAP.md` workflow)? See the archived [v1.7.1 release](https://github.com/Theory-Y/theoryy-workflow/releases/tag/v1.7.1).
 
-A plugin that makes Claude's work scalable, maintainable, and easy-to-understand. It even responds to you in an understandable language!
+AI agents ship code fast, but left unchecked they over-engineer structures, bury the takeaway in verbose prose, and rubber-stamp their own plans. TheoryY Workflow packages the minimum set of portable skills needed to prevent that — inspired by [Caveman](https://github.com/JuliusBrussee/caveman) and [Superpowers](https://github.com/obra/superpowers), without the bloat.
 
-Inspiration: `caveman` and `superpowers` in a single package.
+## Two-lane design
 
-- **[Caveman](https://github.com/JuliusBrussee/caveman)** — our own flavour of concise speaking and documentation.
-- **[Superpowers](https://github.com/obra/superpowers)** — skills and workflows to multiply productivity, but only the essentials here to avoid decision fatigue.
+The repo is split into two clear lanes so domain tools never clutter day-to-day work:
 
-## Pre-text
+### 1. Core workflow and standards
 
-AI agents build code incredibly quickly, but they (yes, especially Opus 5) are overly verbose responding, documenting, and committing.
+Used across normal development and writing:
 
-Over time, you get a repo that is cluttered, hard-to-maintain, and difficult to scale.
+- **`/writing-style`** — Straightforward, takeaway-first writing for chat replies, docs, code comments, and business deliverables. Plain literal language (no idioms or filler), balanced user impact and mechanics, consistent metrics, and uniform formatting.
+- **`/philosophy`** — Design judgment applied before building or refactoring: readable over clever, right-sized structure, short dependency chains, zero speculative machinery, delete first, fix root causes, measure before optimizing, finish before expanding.
+- **`/commit`** — Splits unrelated working-tree changes into separate commits with one-line, effect-first commit messages.
+- **`/flow`** — Adaptive lifecycle for non-trivial work (`brainstorm → plan → review → execute`). Auto-detects stage or runs one stage via `/flow [brainstorm|plan|review]`, checks GitHub Issues/Projects during planning, keeps plans in issues/PRs/chat, and carries lean delegation rules.
+- **`/council`** — Adversarial plan review across feasibility/risk, scope, simplicity, and alternatives. Dispatches 1 cross-provider frontier reviewer at `high` effort by default, or 2 different providers in parallel via `/council heavy`, with an explicit fallback ladder when cross-provider delegation is unavailable.
 
-## Solution
+### 2. On-demand superpowers
 
-`/theoryy-speak [ base | functional | terse ]`
+Standalone domain skills kept completely out of [core/workflow.md](core/workflow.md) until invoked:
 
-- **Responses lead with the answer** in plain sentences, no filler, no meta commentary. i.e. no more "My point is not X, but rather Y".
+- **`/research`** — Multi-angle topic briefings and analysis (market, competitive, technology, policy) with credible-source verification, a skeptic challenger pass, and themed PDF output (`research/<title>/briefing.pdf`). Falls back sequentially if subagents are unavailable.
 
-`/theoryy-docstyle`
+Future business and communication skills (emails, slides, memos) slot into this lane inside the same repo with zero overhead on dev sessions.
 
-- **Terse documentation.** Docs say only what the reader doesn't already know. The level follows the file type: `base` for docs, `terse` for code comments and docstrings.
+## Under the hood
 
-`/theoryy-commit`
+- `skills/` holds the 6 skills (standard `SKILL.md` + pure-leaf `references/` layout, zero custom `agents/`).
+- `core/workflow.md` holds the portable standing rules for `AGENTS.md`, `CLAUDE.md`, or hooks.
+- `.claude-plugin/` and `hooks/` form a thin optional adapter for Claude Code users.
+- Backlog and work tracking use GitHub Issues and GitHub Projects rather than repo-root tracking files.
 
-- **Terse commits.** One line stating the effect, not the steps taken. Additional sentences only when the purpose of the commit isn't clear.
+## Setup
 
-`/theoryy-philosophy`
+T3 Code is the primary target. CLI-specific adapters for other harnesses are not currently planned, though open to request.
 
-- **A maintainable-first design philosophy.** Applies to code, docs, folders, plans, and config alike.
-  Readable over abstractions on abstractions. Complex jobs get only the structure they need, so no
-  single piece owns everything. Never over-engineer; no new feature while the current work is under
-  ~90% polished (daily-drivable); ship the smallest diff that works.
-- Always on: the main session gets it at startup, and a hook injects it into every helper.
+| Harness | Status | Skills install | Ambient rules | Invocation |
+|---|---|---|---|---|
+| **T3 Code** | Primary | Point your skills directory at `skills/` (copy or symlink) | Include `core/workflow.md` in `AGENTS.md` / global instructions | `/skill` (cross-provider `/council` via `delegate_task`) |
+| **Claude Code** | Plugin adapter | `claude plugin marketplace add Theory-Y/theoryy-workflow` then `claude plugin install theoryy-workflow@theoryy` | Automatic via `hooks/` (requires `python3`) | `/theoryy-workflow:<skill>` (update via `claude plugin update theoryy-workflow@theoryy`) |
+| **Other skill-compatible agents** (Codex, Antigravity, Cursor, Gemini CLI) | Portable, untested | Copy or symlink `skills/*` into the host skills folder | Include `core/workflow.md` in `AGENTS.md` or host rules | Host syntax (`/` or `$`) |
 
-`/theoryy-research`
+**Bare-name collision fallback:** if a bare name like `commit` or `research` collides in a flat skills directory, rename the copied skill folder (for example `theoryy-commit`) and update `name:` in its `SKILL.md` frontmatter.
 
-- **Get to know a topic.** A briefing pitched at what you already know: how it works, who and what
-  matter, what's disputed, the non-obvious insights, and where to go deeper.
-- **Deep enough for analysis.** Market, competitive, technology, or policy questions get a numbers
-  table, triangulated figures, and a skeptic pass that argues against the conclusions.
-- Every factual claim cites a credible source; a checker opens the sources behind the key ones.
-- Broad topics end in a themed PDF briefing (`research/<title>/briefing.pdf`). First render downloads Python deps + Chromium (needs network once); falls back to unthemed LibreOffice.
+## Migrating from v1.x
 
-`/brainstorm` → `/plan` → `/council`,\
-or `/initiate` to let Claude decide whether to run each:
-
-- **Plan before building.** Complex work gets a written plan that you can review, modify, and save for later. Major work gets a panel of councils to debate and refine that plan.
-
-`/orchestrator` or `/orchestrator hands-on`
-
-- **Delegation over grinding.** Run your main session in a more powerful model (Fable/Opus), let it do the high-level structural thinking. Cheaper, faster worker models do the code-writing, the powerful manager model reviews changes.
-- The two modes differ in how much the manager model does by hand
-  - `/orchestrator` — virtually none.
-  - `/orchestrator hands-on` — hand-edits complex tasks, delegates menial ones.
+| v1.7.1 | v2.0.0 |
+|---|---|
+| `/initiate`, `/brainstorm`, `/plan`, `/orchestrator` | `/flow` (`/flow brainstorm\|plan\|review`) |
+| `/council` + 4 critic agents | `/council` (1 provider) · `/council heavy` (2 providers) |
+| `/theoryy-speak`, `/theoryy-docstyle` | `/writing-style` (single style, no level flags) |
+| `/theoryy-philosophy` | `/philosophy` |
+| `/theoryy-commit` | `/commit` |
+| `/theoryy-research` | `/research` |
+| `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed (use GitHub Issues/Projects, PRs, and chat) |
 
 ## Team
 
-- **Lead author — [aier9500](https://github.com/aier9500).** Ex-business-finance; economics major with a business minor at NYU. Codes as a passion, with a Linux and IT background; understands code at the structural level.
-- **Assistant dev — [lunear01](https://github.com/lunear01).** CS + Math at the University of
-  Toronto; knows code at the lower level.
-- **Special thanks** to the team members unfamiliar with code and software engineering whose feedback shaped the house style.
-
-> [!NOTE]
-> Text below is generated via `/theoryy-docstyle`, see it for yourself.
-
-## How the workflow runs
-
-1. **Session start.** Claude reads `ROADMAP.md` (the to-do list and change log) and the relevant READMEs, then picks or writes a plan. A project without a `ROADMAP.md` skips this, and the plugin creates none of these files unless you ask.
-2. **Small task:** just do it.
-3. **Big task:** `/initiate` runs three steps — brainstorm ideas, write a plan, then four critics argue over the plan (is the scope right, is it too complex, what could go wrong, is there a better way). You get the final say: go or no-go.
-4. **Doing the work.** A manager hands each step to a helper sized to the job — a cheap one for routine edits, a solid one for real work, the strongest one for anything high-stakes. Pieces that don't depend on each other run side by side. Each helper reports what it checked, and the manager re-runs the checks itself.
-5. **The whole way through.** One style keeps chat replies short, one keeps written docs short, one keeps commit messages short, and one philosophy decides whether a new feature is worth adding and how the work is structured.
-6. **Afterwards.** The to-do list and any existing READMEs get updated so the next session starts caught up.
-
-## Under the hood (high level)
-
-- The repo **is** the plugin: `skills/` holds the 10 slash commands, `agents/` holds the 9 helpers they can call, `hooks/` loads the workflow at the start of a session, keeps the chat style active, and gives every helper the design philosophy, `core/workflow.md` is the file that gets loaded in.
-- Delegation is one level deep: the manager calls helpers, and a helper can't call helpers of its own.
-- Not only for code. A project's own `CLAUDE.md`, and any installed plugin for a specific field, override the plugin's general defaults.
-
-## Install
-
-```bash
-claude plugin marketplace add Theory-Y/theoryy-workflow
-claude plugin install theoryy-workflow@theoryy
-```
-
-Requires `python3` (the hooks use it). Update with `claude plugin update theoryy-workflow@theoryy`.
+- **Lead author — [aier9500](https://github.com/aier9500).** Ex-business-finance; economics major with a business minor at NYU. Codes as a passion, with a Linux and IT background.
+- **Assistant dev — [lunear01](https://github.com/lunear01).** CS + Math at the University of Toronto.
+- **Special thanks** to the non-engineering teammates whose feedback shaped `/writing-style`.
 
 ## Maintaining
 
-- `bash scripts/check.sh` — static checks: manifests, hooks, skill and agent headers, tool grants, dangling references, README counts. Needs `jq`.
-- CI runs it on every push (`checks` badge). The `security` workflow scans the full history for secrets and lints the shell scripts, on every push and weekly.
+- `bash scripts/check.sh` — static and hook checks: manifests, hook syntax and output, skill frontmatter, dangling paths, retired command refs, pure-leaf references, and README counts. Requires `jq` and `python3`.
+- CI runs `check.sh` on every push and PR; the `security` workflow scans full history with gitleaks and lints shell scripts with `shellcheck`.
 
 Licensed under [AGPL-3.0](LICENSE).
