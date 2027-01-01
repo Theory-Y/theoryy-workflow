@@ -22,7 +22,7 @@ For each slide, write down the title, the one message it proves, and the single 
 - One message per slide. Anything that does not support the title leaves the slide.
 - Limits: title ≤ 2 lines; body is ≤ 5 bullets, or 1 chart or table plus 1 short callout.
 - One chart type per kind of comparison across the deck: bars for comparing items, lines for change over time. Same axis units and number format for the same measure on every slide.
-- Run the `/business-writing` consistency check on the whole spec now, before building.
+- Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
 
 ## 3. Colour
 
