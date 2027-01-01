@@ -31,5 +31,5 @@ Filler and reasoning-the-reasoning:
 > ✅ *Hiding beats ranking — a hidden folder leaves nothing to decide each morning.*
 
 Vague title and shifting metrics:
-> ❌ *Q3 Margin Update — Revenue grew 14%, gross margin fell 85 bps, and operating profit dropped $4.2M.*
-> ✅ *Q3 operating profit fell $4.2M (-6.1%) despite 14% revenue growth — Gross margin fell 0.85 percentage points ($3.1M impact).*
+> ❌ *Q3 Margin Update — Revenue grew 14% to $228.0M, gross margin fell 85 bps to 47.15%, and operating profit dropped $4.2M to $64.7M.*
+> ✅ *Q3 operating profit fell $4.2M (-6.1%) to $64.7M although revenue grew $28.0M (+14.0%) — Gross profit rose only $11.5M (+12.0%) because gross margin slipped.*

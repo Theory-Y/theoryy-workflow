@@ -13,7 +13,7 @@ Turn researcher notes into one clear briefing that takes the user from not knowi
 ```markdown
 # <topic>
 
-<The picture: one paragraph a newcomer can read and walk away with the gist — what it is, why it matters, and the state of play.>
+<The picture: one paragraph a newcomer can read and walk away with the gist — what it is, why it matters, the state of play, and the top insight.>
 
 ## Key terms
 - **<term>** — <one-line definition>   (only terms the user doesn't already know)
@@ -45,12 +45,13 @@ Turn researcher notes into one clear briefing that takes the user from not knowi
 <left empty; the checker fills it>
 ```
 
-Drop any section the topic or purpose does not need. Rename headers to state takeaways when that reads better ("Three runtimes dominate, and one is fading").
+Drop any section the topic or purpose does not need. Rename every content heading (How it works, Who and what matter, The numbers, Where it is heading) to state its takeaway ("Three runtimes dominate, and one is fading"). Keep these headings exactly as written, because the checker and challenger look for them: Key terms, Insights, Gaps, Go deeper, Verified by.
 
 ## Rules
 
 - Cite every factual claim inline (`[source](URL)`). A claim with no credible source in the notes stays out, or goes under Gaps.
-- Give every figure with its definition, year, and source. Keep units consistent across comparisons. When credible sources disagree, give the range and why they differ.
+- Give every figure with its definition, year, and source. When credible sources disagree, give the range and why they differ.
+- Use one metric basis per description: all `$`, all `%`, or `$ (+%)` pairs. Never mix basis points, percentages, and prices in one description, and use the same basis, rounding, and scale wherever the same measure appears.
 - For analysis tasks, put the key numbers in a table: figure, value, definition and year, source.
 - Define each term at first use, before relying on it.
 - Explain what a fact means for the topic, not only the fact.

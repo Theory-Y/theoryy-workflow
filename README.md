@@ -82,9 +82,10 @@ These guide every session.
 
 These stay out of everyday sessions until you call them.
 
-| Skill       | What it does                                                                                                                                  | Use it when                                                    |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `/research` | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
+| Skill               | What it does                                                                                                                                  | Use it when                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `/research`         | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
+| `/business-writing` | Shapes emails, memos, and reports answer-first, then checks the whole draft: titles state a claim, one metric basis, figures that add up.    | You are writing a business document for someone to act on.     |
 
 Future business skills, such as emails and slides, will join this group.
 
