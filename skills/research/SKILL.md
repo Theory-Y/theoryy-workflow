@@ -40,10 +40,11 @@ Dispatch 1 subagent per angle in parallel (or run sequentially on fallback) with
 ### 4. Write, verify, and challenge
 Run sequentially:
 1. **Writer:** reads all `notes/*.md` (and any prior briefing to build on), follows `<skill dir>/references/writer.md`, writes `research/<title>/briefing.md`, returns under 100 words (one-paragraph picture + top insight).
-2. **Checker:** opens cited sources for every number, insight, and supporting fact (up to 20, most important first). Confirms support and credibility: unsupported → rewrite or cut; non-credible → replace or cut; unreachable → mark `(source unreachable)`. Fills `## Verified by`. Returns counts.
-3. **Challenger (analysis tasks only):** skeptical domain expert searches for counter-evidence against each insight, checks source independence (five articles echoing one press release = one source) and balance, weakens/cuts unsupported insights, adds cited counter-evidence to the disputed section, flags one-sided sourcing in Gaps, and logs results under `## Verified by`.
+2. **Consistency check (you, not a subagent):** read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on `briefing.md`. Fix wording, formats, and headings in place; flag any figure that disagrees with another instead of changing it, so the checker settles it against the source.
+3. **Checker:** opens cited sources for every number, insight, and supporting fact (up to 20, most important first), including every figure flagged in step 2. Confirms support and credibility: unsupported → rewrite or cut; non-credible → replace or cut; unreachable → mark `(source unreachable)`. Fills `## Verified by`. Returns counts and a list of every figure it changed or cut.
+4. **Challenger (analysis tasks only):** skeptical domain expert searches for counter-evidence against each insight, checks source independence (five articles echoing one press release = one source) and balance, weakens/cuts unsupported insights, adds cited counter-evidence to the disputed section, flags one-sided sourcing in Gaps, logs results under `## Verified by`, and returns a list of every figure it changed or cut.
 
-If checker or challenger weakens/cuts an insight, update the briefing's opening picture so it still follows.
+When the checker or challenger changes or cuts a figure, carry that change to every place the figure appears (opening picture, body, tables, insights), then re-run the consistency check without introducing new figures. If an insight is weakened or cut, update the opening picture so it still follows.
 
 ### 5. Render PDF and deliver
 Render after verification finishes (`briefing.md` remains the source):
