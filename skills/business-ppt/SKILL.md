@@ -37,6 +37,7 @@ For each slide, write down the title, the one message it proves, and what proves
 - A key number stands alone in large type with a label of ≤ 6 words.
 - A comparison uses ≤ 4 bars: each labelled directly, one highlighted, the rest grey, no gridlines, axis, or legend; state the difference in words ("40% more").
 - At most one image, large, with text beside it, not over it.
+- Fill the slide with intent. A statement or key-number slide is centred, or pairs its text with a visual that uses the other half. Never leave half the slide empty because text is left-aligned in a wide layout.
 
 **Open deck: data slides** (observed in Alphabet and Microsoft investor decks)
 - Start the data section with a highlights slide of 3–6 equal tiles: big number, one-line label.
@@ -49,7 +50,9 @@ For each slide, write down the title, the one message it proves, and what proves
 - ≤ 4 bullets per panel, each ≤ 2 lines. If a panel needs more, its detail moves to the appendix with a reference ("See A3").
 - Charts inside panels: label values directly, bars start at zero, and put the unit in the panel header instead of a separate units line.
 
-**Both modes:** one chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
+**Both modes:**
+- A callout sits next to the thing it explains: a gap label between or above the two bars it compares, with a bracket or line to them; a note beside its data point. Never park a callout in leftover space.
+- One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
 
 ## 3. Type
 
@@ -58,7 +61,7 @@ For each slide, write down the title, the one message it proves, and what proves
 
 | Role | Open narrative | Open data | Capped, and appendix |
 |---|---|---|---|
-| Title | ≥ 44 pt (statement-only slide ≥ 60 pt) | ≥ 32 pt | 28 pt |
+| Title | ≥ 44 pt (≥ 60 pt on a statement-only slide: title and subline, nothing else) | ≥ 32 pt | 28 pt |
 | Subline, units line | ≥ 28 pt | ≥ 18 pt | panel headers 16 pt |
 | Body, labels | ≥ 28 pt | ≥ 18 pt | ≥ 14 pt |
 | Tables | — | ≥ 16 pt | ≥ 12 pt |
@@ -83,18 +86,25 @@ Use what the host offers: a PowerPoint add-in, a `pptx` skill, or `python-pptx`.
 - Tables: numbers right-aligned, unit and scale in the header, totals row last.
 - Source line at the bottom of any slide with data, in the same place every time.
 
-## 6. Render and inspect
+## 6. Render and self-review before delivery
 
-Export every slide to an image and look at each one. Routes: PowerPoint export to PNG, LibreOffice → PDF → PNG, or the add-in's own preview.
+Export every slide to an image. Routes: PowerPoint export to PNG, LibreOffice → PDF → PNG, or the add-in's own preview. Then open each image and review it as the audience would see it. Do not deliver until every slide passes both scans.
 
-Check on every slide:
+**Visual scan**
 - No text overflows its box or the slide.
+- No large empty region: if a third or more of the slide is blank and the slide is not a deliberate centred statement, rebalance (centre the content, enlarge the chart, or add the supporting visual).
+- Every callout and label sits next to what it describes.
 - Every text role uses its one size, at or above the floor, in the deck's font family.
-- Titles, panels, and source lines sit in the same place as on the other slides.
+- Titles, panels, and source lines sit in the same place, with the same alignment, as on other slides of the same type.
 - The accent appears only on the one highlighted item.
 - Number formats and chart styles match the rest of the deck.
 
-Fix, then re-render. After any text edit, re-render and re-inspect. If you cannot render, say so in the delivery message and list which of these checks you could not run.
+**Content scan**
+- The title's claim is what the slide shows; every element on the slide supports it. A cause named in the title is shown on this slide, or the slide points to the one that shows it.
+- Each figure matches the source and every other place it appears.
+- The eye lands first on the one thing that matters (usually the accent), then reads in a natural order.
+
+Fix, re-render, and scan again; repeat after any edit. Report the result per slide in the delivery message (pass, or what you fixed). If you cannot render, say so and list which checks you could not run.
 
 ## Anti-patterns
 
