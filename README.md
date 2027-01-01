@@ -122,7 +122,7 @@ Version 1 had 10 Claude-only skills and 9 custom agents. It is archived in the [
 
 - **Lead author — [aier9500](https://github.com/aier9500).** Previouslys finance, now economics major with minors in Business and Mathematics @ NYU. Linux and IT as hobbies since 2022.
 - **Assistant dev — [lunear01](https://github.com/lunear01).** CS + Math at the University of Toronto.
-- **Special thanks** to the non-engineering teammates whose feedback shaped `/writing-style`.
+- **Special thanks** to [Frederick Yip](https://linkedin.com/in/fyip) whose feedback shaped `/writing-style`.
 
 ## Maintaining
 
