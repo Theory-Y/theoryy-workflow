@@ -43,7 +43,8 @@ For each slide, write down the title, the one message it proves, and what proves
 - Start the data section with a highlights slide of 3–6 equal tiles: big number, one-line label.
 - Each later slide covers one topic with at most 2 charts or 1 table.
 - Label values directly; use a legend only for several series. Show growth or margin under each period. Bars start at zero.
-- A units line (`$ in millions`) sits in the same place on every data slide; reconciliations and definitions go to the appendix.
+- A units line (`$ in millions`), when a slide needs one, sits in the same place on every data slide; reconciliations and definitions go to the appendix.
+- Side-by-side charts: size each panel by its bar count so every bar has the same width. Put each panel's label under its bars, centred on them, with the period in parentheses ("Revenue growth (FY27E)").
 
 **Capped deck**
 - Up to 4 panels on one grid reused on every slide; each panel header states that panel's point.
@@ -52,7 +53,7 @@ For each slide, write down the title, the one message it proves, and what proves
 
 **Both modes:**
 - A callout sits next to the thing it explains, such as a note beside its data point. Never park a callout in leftover space.
-- Put each bar's value directly above the bar, on every chart, so labels never depend on bar height.
+- Put each bar's value directly above the bar, on every chart, so labels never depend on bar height. If PowerPoint wraps a value label (it limits label width on narrow charts), draw the values as text boxes positioned from the bar tops instead.
 - To show the difference between two bars, draw a standalone square bracket in the gap between them, spanning from the shorter bar's top to the taller bar's top, with the label ("13 points faster") beside it. The bracket does not touch the bars.
 - To show a change from one value to another (share price to target), put the starting value on the left in grey, a grey arrow in the middle with the change above it ("+33%"), and the end value on the right in the accent. Measure each number's rendered width so both sit the same distance from the arrow, and centre the group on the slide.
 - One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
