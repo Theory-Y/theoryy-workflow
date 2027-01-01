@@ -52,7 +52,9 @@ For each slide, write down the title, the one message it proves, and what proves
 
 **Both modes:**
 - A callout sits next to the thing it explains, such as a note beside its data point. Never park a callout in leftover space.
-- To show the difference between two bars, draw a dotted line from the top of the taller bar across to above the shorter bar, and put the difference label ("13 points faster") just under that line in grey regular type, clearly apart from the bar's own value label. No brackets or elbow connectors.
+- Put each bar's value inside the top of the bar (white on the accent, near-black on grey) when the bar is tall enough to hold it.
+- To show the difference between two bars, draw a standalone square bracket in the gap between them, spanning from the shorter bar's top to the taller bar's top, with the label ("13 points faster") beside it. The bracket does not touch the bars.
+- To show a change from one value to another (share price to target), put the starting value on the left in grey, a grey arrow in the middle with the change above it ("+33%"), and the end value on the right in the accent. Measure each number's rendered width so both sit the same distance from the arrow, and centre the group on the slide.
 - One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
 
 ## 3. Type
