@@ -85,7 +85,7 @@ def is_font(request) -> bool:
 
 
 def render(html_text: str, pdf_path: Path) -> None:
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
     with sync_playwright() as p:
         try:
@@ -101,7 +101,7 @@ def render(html_text: str, pdf_path: Path) -> None:
                 if r.status >= 400 and is_font(r.request) else None)
         try:
             page.set_content(html_text, wait_until="networkidle", timeout=15000)
-        except Exception:
+        except PlaywrightTimeout:
             failed.setdefault("theme fonts", "timed out after 15 s")
         for url, reason in failed.items():
             print(f"WARNING: fallback font used; {url} did not load ({reason})", file=sys.stderr)
