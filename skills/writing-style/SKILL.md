@@ -32,4 +32,4 @@ Filler and reasoning-the-reasoning:
 
 Vague title and shifting metrics:
 > ❌ *Q3 Margin Update — Revenue grew 14%, gross margin fell 85 bps, and operating profit dropped $4.2M.*
-> ✅ *Q3 operating profit fell $4.2M (-6.1%) despite 14% revenue growth — Gross margin fell 0.85 percentage points ($3.1M impact).*
+> ✅ *Q3 operating profit fell $4.2M (-6.1%) despite revenue growth of $18.0M (+14.0%) — Gross profit fell $3.1M (-4.5%) because costs rose faster than sales.*
