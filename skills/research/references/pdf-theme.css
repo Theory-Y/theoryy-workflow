@@ -202,3 +202,4 @@ hr{
 /* ── Print overrides ─────────────────────────────────────────────────────── */
 /* Citations stay visible in print: the PDF is read on paper and on screen. */
 a{color:var(--navy-lt);text-decoration:underline;text-decoration-color:var(--gold)}
+thead a{color:inherit}   /* white on the navy header row */
