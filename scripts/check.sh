@@ -51,7 +51,7 @@ done < <(grep -rnE "$retired_re" core skills hooks)
 # 6. Reference files stay pure leaves (no skill back-references).
 for ref in skills/*/references/*.md; do
   [ -f "$ref" ] || continue
-  if grep -qE 'SKILL\.md|/(flow|council|commit|philosophy|writing-style|research)\b' "$ref"; then
+  if grep -qE 'SKILL\.md|/(flow|council|commit|philosophy|writing-style|research|business-writing|business-ppt)\b' "$ref"; then
     fail "$ref: reference file must not reference skills or SKILL.md"
   fi
 done
