@@ -35,7 +35,7 @@ For each slide, write down the title, the one message it proves, and what proves
 | | Open narrative (keynote style) | Open data (investor-event style) | Capped, and appendix |
 |---|---|---|---|
 | Content | ≤ 15 words besides title and subline; one key number, one chart of ≤ 4 bars, or one large image with text beside it | ≤ 2 charts or 1 table; open the data section with a highlights slide of 3–6 number tiles | ≤ 4 panels on one grid, each headed by its point; ≤ 4 bullets per panel, ≤ 2 lines each; the rest goes to the appendix with a reference ("See A3") |
-| Title | ≥ 44 pt (≥ 60 pt when the slide is only title and subline) | ≥ 32 pt | 28 pt |
+| Title | ≥ 44 pt (≥ 60 pt on a slide with only a title and subline, which counts as its own slide type) | ≥ 32 pt | 28 pt |
 | Subline, units line, panel headers | ≥ 28 pt | ≥ 18 pt | 16 pt |
 | Body, labels | ≥ 28 pt | ≥ 18 pt | ≥ 14 pt |
 | Tables | — | ≥ 16 pt | ≥ 12 pt |
@@ -51,7 +51,7 @@ These rules follow *Storytelling with Data* (Cole Nussbaumer Knaflic) for focus,
 
 **Focus: the eye lands on one thing**
 - **Accent colour comes from the deck's subject.** A deck about a company uses its brand colour (valuing Coca-Cola → Coke red); a deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template from the user overrides this. Take a brand's hex value from its own site or brand guide; if you cannot confirm it there, say so.
-- Use three colour tiers on a flat neutral background. The accent marks the one thing the reader should look at, and its value label: at most one item per slide, though that entity keeps the accent in every chart on the slide. Dark grey marks the one reference the title compares against (consensus, peer average, today's price). Light grey marks everything else. Never use black or a second colour for emphasis, or the accent for decoration.
+- Use three colour tiers on a flat neutral background. The accent marks the one thing the reader should look at, and its value label: one mark per chart, and the same item in every chart on the slide. Other marks for the same company (today's price beside the target, consensus beside our forecast) stay grey. Dark grey marks the one reference the title compares against (consensus, peer average, today's price). Light grey marks everything else. Never use black or a second colour for emphasis, or the accent for decoration.
 - Declutter charts. Put each value directly above its bar; if PowerPoint wraps a value label, draw the values as text boxes from the bar tops. Drop gridlines, axes, and legends unless several series need a legend.
 - A callout sits next to the thing it explains, never in leftover space.
 
