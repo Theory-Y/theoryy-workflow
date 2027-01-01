@@ -52,7 +52,7 @@ For each slide, write down the title, the one message it proves, and what proves
 
 **Both modes:**
 - A callout sits next to the thing it explains, such as a note beside its data point. Never park a callout in leftover space.
-- Put each bar's value inside the top of the bar (white on the accent, near-black on grey) when the bar is tall enough to hold it.
+- Put each bar's value directly above the bar, on every chart, so labels never depend on bar height.
 - To show the difference between two bars, draw a standalone square bracket in the gap between them, spanning from the shorter bar's top to the taller bar's top, with the label ("13 points faster") beside it. The bracket does not touch the bars.
 - To show a change from one value to another (share price to target), put the starting value on the left in grey, a grey arrow in the middle with the change above it ("+33%"), and the end value on the right in the accent. Measure each number's rendered width so both sit the same distance from the arrow, and centre the group on the slide.
 - One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
@@ -76,8 +76,9 @@ For each slide, write down the title, the one message it proves, and what proves
 ## 4. Colour
 
 - **Accent colour comes from the deck's subject.** A deck about a company uses that company's brand colour (valuing Coca-Cola → Coke red). A deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template the user supplies overrides this. Take a brand's hex value from its own site or brand guide; if you cannot confirm it there, say so in the delivery message.
-- Everything else is neutral: one flat background (white, very light grey, or black for keynote-style decks), near-black or white text, greys for secondary data.
-- The accent marks only the one thing the reader should look at on a slide: the key bar, number, or row. At most one accented item per slide; a slide with no single key item has none. Never use it for decoration.
+- Everything else is neutral: one flat background (white, very light grey, or black for keynote-style decks), near-black or white text.
+- Chart bars, lines, and markers other than the accent are grey: dark grey for the one reference the title compares against (consensus, peer average, today's price), light grey for the rest. Never black or a second colour for emphasis.
+- The accent marks only the one thing the reader should look at on a slide: the key bar, number, or row. At most one accented item per slide, though the same entity keeps the accent in each chart on that slide; a slide with no single key item has none. Its value label uses the accent too. Never use it for decoration.
 - Check that the accent and greys have enough contrast on the background, then name the chosen colour and the reason in your delivery message.
 
 ## 5. Build
@@ -99,12 +100,13 @@ Export every slide to an image. Routes: PowerPoint export to PNG, LibreOffice �
 - Every callout and label sits next to what it describes.
 - Every text role uses its one size, at or above the floor, in the deck's font family.
 - Titles, panels, and source lines sit in the same place, with the same alignment, as on other slides of the same type.
-- The accent appears only on the one highlighted item.
+- The accent appears only on the one highlighted item; no black or second-colour bars or lines.
 - Number formats and chart styles match the rest of the deck.
 
 **Content scan**
 - The title's claim is what the slide shows; every element on the slide supports it. A cause named in the title is shown on this slide, or the slide points to the one that shows it.
 - Each figure matches the source and every other place it appears.
+- Every uncommon abbreviation is spelled out at its first visible use, per the `/business-writing` check; no invented shortenings.
 - The eye lands first on the one thing that matters (usually the accent), then reads in a natural order.
 
 Fix, re-render, and scan again; repeat after any edit. Report the result per slide in the delivery message (pass, or what you fixed). If you cannot render, say so and list which checks you could not run.
