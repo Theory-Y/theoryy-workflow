@@ -20,12 +20,20 @@ THEME = HERE.parent / "references" / "pdf-theme.css"
 DEPS = ["markdown>=3.5", "playwright>=1.40"]
 
 
-def venv_dir() -> Path:
+def cache_dir() -> Path:
+    # Windows: not AppData. Microsoft Store Python redirects AppData writes to a
+    # private folder, so the venv it creates there cannot be launched by path.
     if os.name == "nt":
-        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-    else:
-        base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    return base / "theoryy-workflow" / "pdf-venv"
+        return Path.home() / ".cache" / "theoryy-workflow"
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "theoryy-workflow"
+
+
+def venv_dir() -> Path:
+    return cache_dir() / "pdf-venv"
+
+
+if os.name == "nt":  # Chromium also defaults to AppData; keep it beside the venv
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(cache_dir() / "ms-playwright"))
 
 
 def venv_python(root: Path) -> Path:
