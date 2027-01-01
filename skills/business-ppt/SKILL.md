@@ -13,7 +13,7 @@ Build a deck a busy reader understands from the titles alone and never has to de
 - Write every slide title before designing any slide. Each title is a full-sentence claim with its cause ("Acme's margin will keep rising because automation cuts unit costs 12%"), never a topic ("Margin outlook").
 - Order: the answer first, then the supporting points (3–5 in a full deck; fewer in a short one), then risks and the ask or next step.
 - Test: read the titles in order with nothing else. They must give the whole argument. If one does not advance it, cut or merge that slide.
-- If the data does not support a title, tell the user; never bend the title or the chart to fit the argument.
+- If the data does not support a title, rewrite the title to say what the data shows, and tell the user. Never change a chart or figure to fit the argument.
 
 ## 2. Slide spec
 
@@ -26,7 +26,7 @@ For each slide, write down the title, the one message it proves, and the single 
 
 ## 3. Colour
 
-- **Accent colour comes from the deck's subject.** A deck about a company uses that company's brand colour (valuing Coca-Cola → Coke red). A deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template the user supplies overrides this.
+- **Accent colour comes from the deck's subject.** A deck about a company uses that company's brand colour (valuing Coca-Cola → Coke red). A deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template the user supplies overrides this. Take a brand's hex value from its own site or brand guide; if you cannot confirm it there, say so in the delivery message.
 - Everything else is neutral: near-black text, greys for secondary data, white or very light backgrounds.
 - The accent marks only the one thing the reader should look at on a slide: the key bar, number, or row. At most one accented item per slide; a slide with no single key item has none. Never use it for decoration.
 - Check that the accent and greys have enough contrast on the background, then name the chosen colour and the reason in your delivery message.
