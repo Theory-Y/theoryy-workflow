@@ -17,4 +17,4 @@
 ## Lifecycle and on-demand skills
 
 - For non-trivial work, run **`/flow`** (brainstorm → plan → review → execute) and **`/council`** (cross-provider adversarial review; `/council heavy` for two providers).
-- On-demand skills (such as **`/research`**) stay outside this loop until invoked.
+- On-demand skills (such as **`/business-writing`** and **`/business-ppt`**) stay outside this loop until invoked.

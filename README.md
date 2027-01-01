@@ -84,7 +84,6 @@ These stay out of everyday sessions until you call them.
 
 | Skill               | What it does                                                                                                                                  | Use it when                                                    |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `/research`         | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
 | `/business-writing` | Shapes emails, memos, and reports answer-first, then checks the whole draft: titles state a claim, one metric basis, figures that add up.    | You are writing a business document for someone to act on.     |
 | `/business-ppt`     | Builds decks whose titles alone tell the story: keynote-style for a big screen, dense for stock pitches and slide caps, or matched to your example deck. Checked as images. | You are making slides for a business audience.                 |
 
@@ -115,7 +114,7 @@ Version 1 had 10 Claude-only skills and 9 custom agents. It is archived in the [
 | `/theoryy-speak`, `/theoryy-docstyle`                    | `/writing-style`                                         |
 | `/theoryy-philosophy`                                    | `/philosophy`                                            |
 | `/theoryy-commit`                                        | `/commit`                                                |
-| `/theoryy-research`                                      | `/research`                                              |
+| `/theoryy-research`                                      | Removed (redesign tracked in [#16](https://github.com/Theory-Y/theoryy-workflow/issues/16)) |
 | `agents/*`, `ROADMAP.md`, `OVERRIDE.md`, `action-plans/` | Removed. Use GitHub Issues, PRs, and chat.               |
 
 ## Team
