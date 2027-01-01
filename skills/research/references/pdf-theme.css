@@ -114,9 +114,9 @@ table{
   border-collapse:collapse;
   font-size:9.5pt;
   margin:14px 0 18px;
-  page-break-inside:avoid;
-  break-inside:avoid;
 }
+thead{display:table-header-group}   /* repeat the header on each page */
+tr{page-break-inside:avoid;break-inside:avoid}
 caption{
   caption-side:bottom;
   text-align:left;
@@ -200,6 +200,5 @@ hr{
 }
 
 /* ── Print overrides ─────────────────────────────────────────────────────── */
-@media print{
-  a{color:inherit;text-decoration:none}
-}
+/* Citations stay visible in print: the PDF is read on paper and on screen. */
+a{color:var(--navy-lt);text-decoration:underline;text-decoration-color:var(--gold)}
