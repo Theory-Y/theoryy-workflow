@@ -20,12 +20,20 @@ THEME = HERE.parent / "references" / "pdf-theme.css"
 DEPS = ["markdown>=3.5", "playwright>=1.40"]
 
 
-def venv_dir() -> Path:
+def cache_dir() -> Path:
+    # Windows: not AppData. Microsoft Store Python redirects AppData writes to a
+    # private folder, so the venv it creates there cannot be launched by path.
     if os.name == "nt":
-        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-    else:
-        base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    return base / "theoryy-workflow" / "pdf-venv"
+        return Path.home() / ".cache" / "theoryy-workflow"
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "theoryy-workflow"
+
+
+def venv_dir() -> Path:
+    return cache_dir() / "pdf-venv"
+
+
+if os.name == "nt":  # Chromium also defaults to AppData; keep it beside the venv
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(cache_dir() / "ms-playwright"))
 
 
 def venv_python(root: Path) -> Path:
@@ -72,8 +80,12 @@ def build_html(md_text: str, title: str) -> str:
     )
 
 
+def is_font(request) -> bool:
+    return request.resource_type in ("stylesheet", "font")
+
+
 def render(html_text: str, pdf_path: Path) -> None:
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
     with sync_playwright() as p:
         try:
@@ -82,10 +94,17 @@ def render(html_text: str, pdf_path: Path) -> None:
             install_chromium(sys.executable)
             browser = p.chromium.launch()
         page = browser.new_page()
+        failed = {}  # font URL -> reason; fallback fonts apply for each
+        page.on("requestfailed", lambda r: failed.setdefault(r.url, r.failure or "failed")
+                if is_font(r) else None)
+        page.on("response", lambda r: failed.setdefault(r.url, f"HTTP {r.status}")
+                if r.status >= 400 and is_font(r.request) else None)
         try:
             page.set_content(html_text, wait_until="networkidle", timeout=15000)
-        except Exception:  # offline: webfonts time out, fallback fonts apply
-            pass
+        except PlaywrightTimeout:
+            failed.setdefault("theme fonts", "timed out after 15 s")
+        for url, reason in failed.items():
+            print(f"WARNING: fallback font used; {url} did not load ({reason})", file=sys.stderr)
         page.pdf(path=str(pdf_path), print_background=True,
                  prefer_css_page_size=True, display_header_footer=False)
         browser.close()
