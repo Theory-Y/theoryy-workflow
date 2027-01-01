@@ -1,6 +1,6 @@
 ---
 name: business-ppt
-description: "Builds business slide decks that are easy to follow: a storyline of claim titles, one message per slide, one accent colour taken from the deck's subject, a fixed type scale, and a rendered visual check. Open decks follow keynote and investor-event patterns; slide-capped decks stay dense but legible. Trigger: /business-ppt, or making a PowerPoint deck or slides for a business audience."
+description: "Builds business slide decks that are easy to follow: a storyline of claim titles, one message per slide, one accent colour taken from the deck's subject, a fixed type scale, and a rendered visual check. Open decks follow keynote and investor-event patterns; dense decks (pitches, equity research, slide caps) put several proven sub-points under one claim. Trigger: /business-ppt, or making a PowerPoint deck or slides for a business audience."
 trigger: /business-ppt
 ---
 
@@ -10,18 +10,20 @@ Build a deck a busy reader understands from the titles alone and never has to de
 
 ## 0. Pick the mode
 
-| | Open deck (default) | Capped deck |
+| | Open deck (default) | Dense deck |
 |---|---|---|
-| Use when | No limit on main slides: keynotes, pitches, investor events, internal updates. | Main slides are capped (competitions, committees); the appendix is usually unlimited. |
-| Per slide | One message: a statement, one number, one chart, or one image. | One claim title over up to 4 panels on one fixed grid. |
+| Use when | Shown on a big screen while someone speaks: keynotes, investor events, internal updates. | Read closely or questioned panel by panel: stock pitches, equity research, committees, and any deck with a slide cap. |
+| Per slide | One message: a statement, one number, one chart, or one image. | One claim title over several panels on one fixed grid, each proving a sub-point. |
 | Too much content | Split it into more slides; put the talk track in speaker notes. | Move detail and backup to the appendix. Never shrink text below the floors. |
 
-Ask the user for the slide cap if the request does not say. Appendix slides in either mode follow the capped rules, because they are read, not presented.
+Ask the user for the slide cap if the request does not say. Appendix slides in either mode follow the dense rules, because they are read, not presented.
+
+**Example deck supplied:** its format overrides the visual defaults below. Before designing, view its slides and measure the grid, fonts, sizes, colours, header style, bullet style, chart style, and title wording, then match them. Where the example contradicts itself, use its most common value everywhere. The storyline, consistency, and render checks still apply.
 
 ## 1. Storyline first
 
 - Write every title before designing any slide. Each title is a claim, never a topic ("Margin outlook", "Why the Street underestimates Acme").
-  - Capped decks and data slides: a full-sentence claim with its cause ("Acme's margin will keep rising because automation cuts unit costs 12%").
+  - Dense decks and data slides: a full-sentence claim with its cause ("Acme's margin will keep rising because automation cuts unit costs 12%").
   - Open narrative slides: the claim in ≤ 8 words ("Automation lifts margin 3 points"), with the cause in a subline of ≤ 10 words.
   - Appendix slides: state what the slide shows and its result ("DCF bridge: perpetuity method implies $254.82"); a cause is optional.
 - Order: the answer first, then the supporting points (3–5 in a full deck; fewer in a short one), then risks and the ask or next step.
@@ -32,7 +34,7 @@ Ask the user for the slide cap if the request does not say. Appendix slides in e
 
 For each slide, write down the title, the one message it proves, and what proves it. Then apply its slide type's limits. Minimum sizes assume a 13.333 × 7.5 in slide.
 
-| | Open narrative (keynote style) | Open data (investor-event style) | Capped, and appendix |
+| | Open narrative (keynote style) | Open data (investor-event style) | Dense, and appendix |
 |---|---|---|---|
 | Content | ≤ 15 words besides title and subline; one key number, one chart of ≤ 4 bars, or one large image with text beside it | ≤ 2 charts or 1 table; open the data section with a highlights slide of 3–6 number tiles | ≤ 4 panels on one grid, each headed by its point; ≤ 4 bullets per panel, ≤ 2 lines each; the rest goes to the appendix with a reference ("See A3") |
 | Title | ≥ 44 pt (≥ 60 pt on a slide with only a title and subline, which counts as its own slide type) | ≥ 32 pt | 28 pt |
@@ -42,7 +44,7 @@ For each slide, write down the title, the one message it proves, and what proves
 | Key number | ≥ 96 pt | ≥ 54 pt | ≥ 36 pt |
 | Sources, footnotes | ≥ 12 pt | ≥ 12 pt | ≥ 10 pt |
 
-- Use one font family, or two at most (headings and body). Each text role keeps one size per slide type on every slide. Never shrink text to fit: move the content to another slide (open) or the appendix (capped).
+- Use one font family, or two at most (headings and body). Each text role keeps one size per slide type on every slide. Never shrink text to fit: move the content to another slide (open) or the appendix (dense).
 - Fill the slide with intent. Centre a lone statement or number, or pair the text with a visual on the other half. Never leave half a slide empty.
 
 ## 3. Visual rules
@@ -56,7 +58,7 @@ These rules follow *Storytelling with Data* (Cole Nussbaumer Knaflic) for focus,
 - A callout sits next to the thing it explains, never in leftover space.
 
 **Consistency: the same thing looks the same**
-- Fix one grid per slide type and reuse it: same title box, margins (open: ≥ 8% of slide width; capped: ≥ 0.4 in), body area, units line, and source line at the bottom.
+- Fix one grid per slide type and reuse it: same title box, margins (open: ≥ 8% of slide width; dense: ≥ 0.4 in), body area, units line, and source line at the bottom.
 - One chart type per kind of comparison across the deck (bars to compare, lines for change over time); bars start at zero. A measure keeps one unit and number format on every slide: read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec before building.
 - Side-by-side charts give every bar the same width, so size each panel by its bar count. Each panel's label sits under its bars, centred, with the period in parentheses ("Revenue growth (FY27E)").
 - Tables: numbers right-aligned, unit and scale in the header, totals row last.
