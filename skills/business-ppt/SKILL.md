@@ -18,7 +18,7 @@ Build a deck a busy reader understands from the titles alone and never has to de
 
 Ask the user for the slide cap if the request does not say. Appendix slides in either mode follow the dense rules, because they are read, not presented.
 
-**Example deck supplied:** its format overrides the visual defaults below. Before designing, view its slides and measure the grid, fonts, sizes, colours, header style, bullet style, chart style, and title wording, then match them. Where the example contradicts itself, use its most common value everywhere. The storyline, consistency, and render checks still apply.
+**Example deck supplied:** its format overrides the visual defaults below, including the accent colour, the one-accent limit, and the minimum sizes. Before designing, view its slides and measure the grid, fonts, sizes, colours, header style, bullet style, chart style, and title wording, then match them. Where the example contradicts itself, use its most common value everywhere. The storyline, consistency, and render checks still apply.
 
 ## 1. Storyline first
 
@@ -76,9 +76,9 @@ Use what the host offers: a PowerPoint add-in, a `pptx` skill, or `python-pptx`.
 
 Export every slide to an image (PowerPoint export to PNG, LibreOffice → PDF → PNG, or the add-in's preview) and open each one. Deliver only when every slide passes all four checks:
 
-1. **Fits:** no text overflows its box or the slide, and no third of the slide is blank by accident.
+1. **Fits:** no text overflows its box or the slide, and no third of the slide, or of any panel, is blank by accident. Fill a sparse panel with a larger font (one size for that role across the deck), another supporting point, or a smaller panel.
 2. **Consistent:** fonts, sizes, and positions match the other slides of its type.
 3. **Focused:** at most one accent item, everything else grey, and the eye lands on it first.
-4. **True:** the slide shows the title's claim, including any cause it names; every figure and unit matches the source and every other slide; uncommon abbreviations are spelled out at first use.
+4. **True:** the slide shows the title's claim, including any cause it names; every figure and unit matches the source and every other slide; nothing on the slide contradicts the title; a source line names only sources you opened, and figures from memory are marked unverified; uncommon abbreviations are spelled out at first use.
 
 Fix, re-render, and check again after any edit. Report the result per slide in the delivery message. If you cannot render, say so and list the checks you could not run.
