@@ -28,6 +28,7 @@ Run on the finished draft, top to bottom, and fix it in place.
 4. **Same number format everywhere.** Same rounding for the same measure, same scale (`$4.2M`, not `$4.2M` and `$4,200K`), same date format, same negative style (`-6.1%` or `(6.1%)`, not both).
 5. **Figures reconcile.** A figure in the summary matches the same figure in the body and tables; parts add up to their totals.
 6. **One name per thing.** A product, segment, metric, or company keeps one name throughout (not "EBITDA margin" then "operating margin" for the same number).
+   **Abbreviations.** Spell out any abbreviation or shortened word the reader may not know at its first visible use ("value-added services (VAS)"), not only in a source line or footnote. Abbreviations standard for the audience need no definition (`$M`, `YoY`, `EBITDA` for investors). Never invent shortenings ("cons." for consensus).
 7. **Parallel items match.** Items in a list, table, or set of sections share one structure and order.
 8. **Tables.** Numbers right-aligned; unit and scale in the column header (`Revenue ($M)`), not in each cell; totals row last; the same data uses the same column order in every table.
 
