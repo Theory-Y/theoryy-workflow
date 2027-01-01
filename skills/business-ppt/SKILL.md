@@ -30,94 +30,53 @@ Ask the user for the slide cap if the request does not say. Appendix slides in e
 
 ## 2. Slide spec
 
-For each slide, write down the title, the one message it proves, and what proves it. Then apply the mode's limits.
+For each slide, write down the title, the one message it proves, and what proves it. Then apply its slide type's limits. Minimum sizes assume a 13.333 × 7.5 in slide.
 
-**Open deck: narrative slides** (observed in Apple and Google keynotes)
-- Besides the title and subline, ≤ 15 words on the slide, not counting chart labels and sources.
-- A key number stands alone in large type with a label of ≤ 6 words.
-- A comparison uses ≤ 4 bars: each labelled directly, one highlighted, the rest grey, no gridlines, axis, or legend; state the difference in words ("40% more").
-- At most one image, large, with text beside it, not over it.
-- Fill the slide with intent. A statement or key-number slide is centred, or pairs its text with a visual that uses the other half. Never leave half the slide empty because text is left-aligned in a wide layout.
-
-**Open deck: data slides** (observed in Alphabet and Microsoft investor decks)
-- Start the data section with a highlights slide of 3–6 equal tiles: big number, one-line label.
-- Each later slide covers one topic with at most 2 charts or 1 table.
-- Label values directly; use a legend only for several series. Show growth or margin under each period. Bars start at zero.
-- A units line (`$ in millions`), when a slide needs one, sits in the same place on every data slide; reconciliations and definitions go to the appendix.
-- Side-by-side charts: size each panel by its bar count so every bar has the same width. Put each panel's label under its bars, centred on them, with the period in parentheses ("Revenue growth (FY27E)").
-
-**Capped deck**
-- Up to 4 panels on one grid reused on every slide; each panel header states that panel's point.
-- ≤ 4 bullets per panel, each ≤ 2 lines. If a panel needs more, its detail moves to the appendix with a reference ("See A3").
-- Charts inside panels: label values directly, bars start at zero, and put the unit in the panel header instead of a separate units line.
-
-**Both modes:**
-- A callout sits next to the thing it explains, such as a note beside its data point. Never park a callout in leftover space.
-- Put each bar's value directly above the bar, on every chart, so labels never depend on bar height. If PowerPoint wraps a value label (it limits label width on narrow charts), draw the values as text boxes positioned from the bar tops instead.
-- To show the difference between two bars, draw a standalone square bracket in the gap between them, spanning from the shorter bar's top to the taller bar's top, with the label ("13 points faster") beside it. The bracket does not touch the bars.
-- To show a change from one value to another (share price to target), put the starting value on the left in grey, a grey arrow in the middle with the change above it ("+33%"), and the end value on the right in the accent. Measure each number's rendered width so both sit the same distance from the arrow, and centre the group on the slide.
-- One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
-
-## 3. Type
-
-- One font family, or two at most (one for headings, one for body). Each text role has one size per slide type (open narrative, open data, capped or appendix), used on every slide of that type. Never resize a text box's font to make content fit.
-- Minimum sizes on a 13.333 × 7.5 in slide:
-
-| Role | Open narrative | Open data | Capped, and appendix |
+| | Open narrative (keynote style) | Open data (investor-event style) | Capped, and appendix |
 |---|---|---|---|
-| Title | ≥ 44 pt (≥ 60 pt on a statement-only slide: title and subline, nothing else) | ≥ 32 pt | 28 pt |
-| Subline, units line | ≥ 28 pt | ≥ 18 pt | panel headers 16 pt |
+| Content | ≤ 15 words besides title and subline; one key number, one chart of ≤ 4 bars, or one large image with text beside it | ≤ 2 charts or 1 table; open the data section with a highlights slide of 3–6 number tiles | ≤ 4 panels on one grid, each headed by its point; ≤ 4 bullets per panel, ≤ 2 lines each; the rest goes to the appendix with a reference ("See A3") |
+| Title | ≥ 44 pt (≥ 60 pt when the slide is only title and subline) | ≥ 32 pt | 28 pt |
+| Subline, units line, panel headers | ≥ 28 pt | ≥ 18 pt | 16 pt |
 | Body, labels | ≥ 28 pt | ≥ 18 pt | ≥ 14 pt |
 | Tables | — | ≥ 16 pt | ≥ 12 pt |
-| Key number | ≥ 96 pt | ≥ 54 pt in tiles | ≥ 36 pt |
+| Key number | ≥ 96 pt | ≥ 54 pt | ≥ 36 pt |
 | Sources, footnotes | ≥ 12 pt | ≥ 12 pt | ≥ 10 pt |
 
-- Content that does not fit at these sizes goes to another slide (open) or the appendix (capped).
+- Use one font family, or two at most (headings and body). Each text role keeps one size per slide type on every slide. Never shrink text to fit: move the content to another slide (open) or the appendix (capped).
+- Fill the slide with intent. Centre a lone statement or number, or pair the text with a visual on the other half. Never leave half a slide empty.
 
-## 4. Colour
+## 3. Visual rules
 
-- **Accent colour comes from the deck's subject.** A deck about a company uses that company's brand colour (valuing Coca-Cola → Coke red). A deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template the user supplies overrides this. Take a brand's hex value from its own site or brand guide; if you cannot confirm it there, say so in the delivery message.
-- Everything else is neutral: one flat background (white, very light grey, or black for keynote-style decks), near-black or white text.
-- Chart bars, lines, and markers other than the accent are grey: dark grey for the one reference the title compares against (consensus, peer average, today's price), light grey for the rest. Never black or a second colour for emphasis.
-- The accent marks only the one thing the reader should look at on a slide: the key bar, number, or row. At most one accented item per slide, though the same entity keeps the accent in each chart on that slide; a slide with no single key item has none. Its value label uses the accent too. Never use it for decoration.
-- Check that the accent and greys have enough contrast on the background, then name the chosen colour and the reason in your delivery message.
+These rules follow *Storytelling with Data* (Cole Nussbaumer Knaflic) for focus, and the IBCS principle that the same thing always looks the same. Use the colours below, not IBCS's own colour notation.
 
-## 5. Build
+**Focus: the eye lands on one thing**
+- **Accent colour comes from the deck's subject.** A deck about a company uses its brand colour (valuing Coca-Cola → Coke red); a deck about a topic uses a colour that fits it (ocean protection → a clear blue). A colour or template from the user overrides this. Take a brand's hex value from its own site or brand guide; if you cannot confirm it there, say so.
+- Use three colour tiers on a flat neutral background. The accent marks the one thing the reader should look at, and its value label: at most one item per slide, though that entity keeps the accent in every chart on the slide. Dark grey marks the one reference the title compares against (consensus, peer average, today's price). Light grey marks everything else. Never use black or a second colour for emphasis, or the accent for decoration.
+- Declutter charts. Put each value directly above its bar; if PowerPoint wraps a value label, draw the values as text boxes from the bar tops. Drop gridlines, axes, and legends unless several series need a legend.
+- A callout sits next to the thing it explains, never in leftover space.
+
+**Consistency: the same thing looks the same**
+- Fix one grid per slide type and reuse it: same title box, margins (open: ≥ 8% of slide width; capped: ≥ 0.4 in), body area, units line, and source line at the bottom.
+- One chart type per kind of comparison across the deck (bars to compare, lines for change over time); bars start at zero. A measure keeps one unit and number format on every slide: read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec before building.
+- Side-by-side charts give every bar the same width, so size each panel by its bar count. Each panel's label sits under its bars, centred, with the period in parentheses ("Revenue growth (FY27E)").
+- Tables: numbers right-aligned, unit and scale in the header, totals row last.
+- A difference between two bars: a standalone square bracket in the gap, from the shorter bar's top to the taller bar's top, with the label beside it ("13 points faster").
+- A move from one value to another (share price to target): grey start on the left, a grey arrow with the change above it, the accent end on the right, equal gaps to the arrow, the group centred.
+
+## 4. Build
 
 Use what the host offers: a PowerPoint add-in, a `pptx` skill, or `python-pptx`.
 
 - **Template supplied:** use its slide master, layouts, placeholders, and theme fonts. Do not place free text boxes over placeholders.
-- **No template:** set 16:9 (13.333 × 7.5 in). A blank `python-pptx` deck defaults to 4:3 with Office-blue colours, so never rely on its defaults. Fix one grid and reuse it on every slide: same title box, margins (open: ≥ 8% of slide width; capped: ≥ 0.4 in), body area, and panel positions. Set colours directly on text, shapes, and every chart series.
-- Tables: numbers right-aligned, unit and scale in the header, totals row last.
-- Source line at the bottom of any slide with data, in the same place every time.
+- **No template:** set 16:9 (13.333 × 7.5 in). A blank `python-pptx` deck defaults to 4:3 and Office blue, so set the size and the colour of every text run, shape, and chart series yourself.
 
-## 6. Render and self-review before delivery
+## 5. Render check
 
-Export every slide to an image. Routes: PowerPoint export to PNG, LibreOffice → PDF → PNG, or the add-in's own preview. Then open each image and review it as the audience would see it. Do not deliver until every slide passes both scans.
+Export every slide to an image (PowerPoint export to PNG, LibreOffice → PDF → PNG, or the add-in's preview) and open each one. Deliver only when every slide passes all four checks:
 
-**Visual scan**
-- No text overflows its box or the slide.
-- No large empty region: if a third or more of the slide is blank and the slide is not a deliberate centred statement, rebalance (centre the content, enlarge the chart, or add the supporting visual).
-- Every callout and label sits next to what it describes.
-- Every text role uses its one size, at or above the floor, in the deck's font family.
-- Titles, panels, and source lines sit in the same place, with the same alignment, as on other slides of the same type.
-- The accent appears only on the one highlighted item; no black or second-colour bars or lines.
-- Number formats and chart styles match the rest of the deck.
+1. **Fits:** no text overflows its box or the slide, and no third of the slide is blank by accident.
+2. **Consistent:** fonts, sizes, and positions match the other slides of its type.
+3. **Focused:** at most one accent item, everything else grey, and the eye lands on it first.
+4. **True:** the slide shows the title's claim, including any cause it names; every figure and unit matches the source and every other slide; uncommon abbreviations are spelled out at first use.
 
-**Content scan**
-- The title's claim is what the slide shows; every element on the slide supports it. A cause named in the title is shown on this slide, or the slide points to the one that shows it.
-- Each figure matches the source and every other place it appears.
-- Every uncommon abbreviation is spelled out at its first visible use, per the `/business-writing` check; no invented shortenings.
-- The eye lands first on the one thing that matters (usually the accent), then reads in a natural order.
-
-Fix, re-render, and scan again; repeat after any edit. Report the result per slide in the delivery message (pass, or what you fixed). If you cannot render, say so and list which checks you could not run.
-
-## Anti-patterns
-
-- Topic titles, or a slide carrying two messages.
-- Shrinking fonts to fit a slide cap instead of moving detail to the appendix.
-- Several fonts or ad-hoc sizes for the same role across slides.
-- Several accent colours, or the accent used for logos, borders, or decoration.
-- Copying investor-relations reading decks (paragraph bullets, 10 pt body) into a presented deck.
-- Mixing basis points, percentages, and prices across slides for the same measure.
-- Delivering a deck nobody rendered and looked at.
+Fix, re-render, and check again after any edit. Report the result per slide in the delivery message. If you cannot render, say so and list the checks you could not run.
