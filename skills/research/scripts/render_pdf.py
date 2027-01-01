@@ -80,6 +80,10 @@ def build_html(md_text: str, title: str) -> str:
     )
 
 
+def is_font(request) -> bool:
+    return request.resource_type in ("stylesheet", "font")
+
+
 def render(html_text: str, pdf_path: Path) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -90,10 +94,17 @@ def render(html_text: str, pdf_path: Path) -> None:
             install_chromium(sys.executable)
             browser = p.chromium.launch()
         page = browser.new_page()
+        failed = {}  # font URL -> reason; fallback fonts apply for each
+        page.on("requestfailed", lambda r: failed.setdefault(r.url, r.failure or "failed")
+                if is_font(r) else None)
+        page.on("response", lambda r: failed.setdefault(r.url, f"HTTP {r.status}")
+                if r.status >= 400 and is_font(r.request) else None)
         try:
             page.set_content(html_text, wait_until="networkidle", timeout=15000)
-        except Exception:  # offline: webfonts time out, fallback fonts apply
-            pass
+        except Exception:
+            failed.setdefault("theme fonts", "timed out after 15 s")
+        for url, reason in failed.items():
+            print(f"WARNING: fallback font used; {url} did not load ({reason})", file=sys.stderr)
         page.pdf(path=str(pdf_path), print_background=True,
                  prefer_css_page_size=True, display_header_footer=False)
         browser.close()
