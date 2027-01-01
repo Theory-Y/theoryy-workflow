@@ -86,7 +86,7 @@ These stay out of everyday sessions until you call them.
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `/research`         | Researches a topic from several angles, checks sources, adds a skeptic's review, and saves a PDF briefing to `research/<title>/briefing.pdf`. | You need a market, competitor, technology, or policy briefing. |
 | `/business-writing` | Shapes emails, memos, and reports answer-first, then checks the whole draft: titles state a claim, one metric basis, figures that add up.    | You are writing a business document for someone to act on.     |
-| `/business-ppt`     | Builds decks whose titles alone tell the story: keynote-style when slides are unlimited, dense but legible under a slide cap, checked as images. | You are making slides for a business audience.                 |
+| `/business-ppt`     | Builds decks whose titles alone tell the story: keynote-style for a big screen, dense for stock pitches and slide caps, or matched to your example deck. Checked as images. | You are making slides for a business audience.                 |
 
 ## Update with one command
 
