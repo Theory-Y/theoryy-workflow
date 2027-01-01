@@ -51,7 +51,8 @@ For each slide, write down the title, the one message it proves, and what proves
 - Charts inside panels: label values directly, bars start at zero, and put the unit in the panel header instead of a separate units line.
 
 **Both modes:**
-- A callout sits next to the thing it explains: a gap label between or above the two bars it compares, with a bracket or line to them; a note beside its data point. Never park a callout in leftover space.
+- A callout sits next to the thing it explains, such as a note beside its data point. Never park a callout in leftover space.
+- To show the difference between two bars, draw a dotted line from the top of the taller bar across to above the shorter bar, and put the difference label ("13 points faster") just under that line in grey regular type, clearly apart from the bar's own value label. No brackets or elbow connectors.
 - One chart type per kind of comparison across the deck (bars to compare items, lines for change over time); same axis units and number format for the same measure on every slide. Read `<skill dir>/../business-writing/SKILL.md` and run its consistency check on the whole spec now, before building.
 
 ## 3. Type
