@@ -36,8 +36,9 @@ Run on the finished draft, top to bottom, and fix it in place.
 ## Calibration
 
 Topic title, mixed bases, unfinished thought:
-> ❌ **Why the Street underestimates Acme** — Revenue grew 14%, margin rose 85 bps and EPS beat by $0.12 as the market
-> ✅ **The Street underestimates Acme because it misses the margin gain from automation** — Revenue grew 14%, gross profit grew 19%, and EPS beat consensus by 8%.
+> ❌ **Why the Street underestimates Acme** — Revenue grew 14%, gross margin rose 85 bps on automation savings, and EPS beat consensus by $0.12 because
+> ✅ **The Street underestimates Acme because it overlooks automation savings** — Revenue grew 14% and gross margin rose 0.85 percentage points. EPS beat consensus by $0.12.
+> Then tell the user: "The EPS beat stays in dollars because the document gives no consensus EPS to state it as a %. The unfinished 'because' was cut: what was the reason?"
 
 Unreconciled figure with no source to settle it:
 > Summary says Q3 revenue was `$41.2M`; the segment table adds to `$40.8M`. No source in the document says which is right.
